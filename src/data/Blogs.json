@@ -1,5 +1,6 @@
 [
   {
+    "slug": "why-every-pm-should-understand-engineering",
     "title": "Why Every Product Manager Should Understand Engineering",
     "summary": "A deep dive into why technical literacy is crucial for product managers.",
     "category": "Product Management",
@@ -8,6 +9,7 @@
     "link": "https://medium.com/@atuldeepyadav/why-every-product-manager-should-understand-engineering-df1a617c6d09"
   },
   {
+    "slug": "lessons-from-leading-digital-transformation",
     "title": "Lessons from Leading Digital Transformation in Infra Projects",
     "summary": "Key takeaways from implementing digital solutions in large infrastructure projects.",
     "category": "Digital Transformation",
@@ -16,6 +18,7 @@
     "link": "https://medium.com/@atuldeepyadav/lessons-from-leading-digital-implementation-in-infra-56ff3ab44bc6"
   },
   {
+    "slug": "getting-started-with-ai-chatbots",
     "title": "Getting Started with AI Chatbots",
     "summary": "A beginner's guide to building and deploying AI chatbots.",
     "category": "AI",
@@ -24,6 +27,7 @@
     "link": "https://yourblog.com/ai-chatbots"
   },
   {
+    "slug": "robotics-for-everyone",
     "title": "Robotics for Everyone",
     "summary": "How robotics is becoming accessible and what you can build today.",
     "category": "Robotics",

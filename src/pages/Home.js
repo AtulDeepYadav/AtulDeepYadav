@@ -1,12 +1,15 @@
 import React from "react";
-import Projectslider from "./ProjectSlider";
-import blogs from "./Blogs.json";
-import galleryImages from "./Gallery.json";
+import { Link, useOutletContext } from "react-router-dom";
+import Projectslider from "../components/ProjectSlider";
+import blogs from "../data/Blogs.json";
+import galleryImages from "../data/Gallery.json";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
-const Body = ({ darkMode, setPage }) => {
+const Home = () => {
+  const { darkMode } = useOutletContext();
+
   // Slider settings for gallery (show 2 or 3 images at once if possible)
   const gallerySliderSettings = {
     dots: true,
@@ -49,10 +52,12 @@ const Body = ({ darkMode, setPage }) => {
               <div className="col-md-8">
                 <h2 className="card-title fw-bold">About Me</h2>
                 <p className="card-text fs-5">
-                  I’m an engineer-turned-MBA candidate at IIM Lucknow with 3+ years at L&T, driving digital transformation in water infrastructure projects. 
-                  I’m passionate about solving real-world problems through a blend of technology, product thinking, and user empathy. 
-                  I’m also exploring robotics, AI, and building human-like bots as side projects.
+                  I’m an engineer-turned-MBA candidate at IIM Lucknow with 3+ years at L&T, driving digital transformation in water infrastructure projects.
+                  I’m passionate about solving real-world problems through a blend of technology, product thinking, and user empathy.
                 </p>
+                <Link to="/about" className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold`}>
+                  More About Me
+                </Link>
               </div>
               <div className="col-md-4 text-center">
                 <img
@@ -79,12 +84,9 @@ const Body = ({ darkMode, setPage }) => {
             <h2 className="fw-bold mb-4">Projects</h2>
             <Projectslider darkMode={darkMode} />
             <div className="d-flex justify-content-center mt-3">
-              <button
-                className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold mt-3`}
-                onClick={() => setPage("projects")}
-              >
+              <Link to="/projects" className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold mt-3`}>
                 View All Projects
-              </button>
+              </Link>
             </div>
           </div>
         </div>
@@ -97,16 +99,9 @@ const Body = ({ darkMode, setPage }) => {
             <ul className="fs-5 mt-3">
               {blogs.slice(0, 3).map((blog, idx) => (
                 <li key={idx}>
-                  <a
-                    href="#blogs"
-                    className="link-info"
-                    onClick={e => {
-                      e.preventDefault();
-                      setPage("blogs");
-                    }}
-                  >
+                  <Link to={`/blogs/${blog.slug}`} className="link-info">
                     {blog.title}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -169,4 +164,4 @@ const Body = ({ darkMode, setPage }) => {
   );
 };
 
-export default Body;
+export default Home;

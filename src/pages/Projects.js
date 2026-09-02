@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import projects from "./Projects.json";
+import React, { useEffect } from "react";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import projects from "../data/Projects.json";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -15,19 +16,23 @@ const sliderSettings = {
   arrows: true,
 };
 
-const Projects = ({ darkMode }) => {
-  const [showModal, setShowModal] = useState(false);
-  const [selectedProject, setSelectedProject] = useState(null);
+const Projects = () => {
+  const { darkMode } = useOutletContext();
+  const { slug } = useParams();
+  const navigate = useNavigate();
 
-  const handleOpenModal = (project) => {
-    setSelectedProject(project);
-    setShowModal(true);
-  };
+  const selectedProject = slug ? projects.find(p => p.slug === slug) : null;
+  const showModal = Boolean(slug);
 
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedProject(null);
-  };
+  // Unknown slug -> bounce back to the grid instead of showing an empty modal
+  useEffect(() => {
+    if (slug && !selectedProject) {
+      navigate("/projects", { replace: true });
+    }
+  }, [slug, selectedProject, navigate]);
+
+  const handleOpenModal = (project) => navigate(`/projects/${project.slug}`);
+  const handleCloseModal = () => navigate("/projects");
 
   return (
     <div className="container py-4">

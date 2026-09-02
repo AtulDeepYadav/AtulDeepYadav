@@ -1,11 +1,13 @@
 import React, { useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import emailjs from "emailjs-com";
 
 const SERVICE_ID = "service_pgqtuwm";
 const TEMPLATE_ID = "template_bx3n1kh";
 const USER_ID = "kiW7kLCTBz2vStvSD"; // EmailJS public key
 
-const ContactMe = ({ darkMode }) => {
+const Contact = () => {
+  const { darkMode } = useOutletContext();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -109,4 +111,4 @@ const ContactMe = ({ darkMode }) => {
   );
 };
 
-export default ContactMe;
+export default Contact;

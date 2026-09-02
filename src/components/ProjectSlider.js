@@ -2,7 +2,7 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import projects from "./Projects.json"; // <-- Use Projects.json for data
+import projects from "../data/Projects.json";
 
 const arrowButtonStyle = {
   zIndex: 2,
@@ -114,8 +114,7 @@ const ProjectSlider = ({ darkMode }) => (
                 />
                 <div className="card-body">
                   <h5 className="card-title fw-bold">{project.title}</h5>
-                  <p className="card-text fs-6">{project.intro}</p>
-                  {/* Removed View Project button */}
+                  <p className="card-text fs-6">{project.shortDescription}</p>
                 </div>
               </div>
             </div>

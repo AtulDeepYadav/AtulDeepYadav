@@ -1,26 +1,22 @@
 import React from "react";
+import { NavLink } from "react-router-dom";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const Header = ({ darkMode, setDarkMode, setPage }) => {
+const navLinkClass = ({ isActive }) => `nav-link${isActive ? " active fw-semibold" : ""}`;
+
+const Header = ({ darkMode, setDarkMode }) => {
   const handleToggle = () => setDarkMode((prev) => !prev);
 
   return (
     <nav className={`navbar navbar-expand-lg ${darkMode ? "navbar-dark bg-dark" : "navbar-light bg-light"} shadow-sm`}>
       <div className="container">
-        <a
-          className="navbar-brand fw-bold"
-          href="#home"
-          onClick={e => {
-            e.preventDefault();
-            setPage("home");
-          }}
-        >
+        <NavLink className="navbar-brand fw-bold" to="/" end>
           <img
             src="/ADY_Logo.png"
             alt="Logo"
             style={{ height: 40, width: 100, borderRadius: "10%", objectFit: "cover" }}
           />
-        </a>
+        </NavLink>
         <button
           className="navbar-toggler"
           type="button"
@@ -35,52 +31,16 @@ const Header = ({ darkMode, setDarkMode, setPage }) => {
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto">
             <li className="nav-item">
-              <a
-                className="nav-link"
-                href="#about"
-                onClick={e => {
-                  e.preventDefault();
-                  setPage("about");
-                }}
-              >
-                About
-              </a>
+              <NavLink className={navLinkClass} to="/about">About</NavLink>
             </li>
             <li className="nav-item">
-              <a
-                className="nav-link"
-                href="#projects"
-                onClick={e => {
-                  e.preventDefault();
-                  setPage("projects");
-                }}
-              >
-                Projects
-              </a>
+              <NavLink className={navLinkClass} to="/projects">Projects</NavLink>
             </li>
             <li className="nav-item">
-              <a
-                className="nav-link"
-                href="#blogs"
-                onClick={e => {
-                  e.preventDefault();
-                  setPage("blogs");
-                }}
-              >
-                Blogs
-              </a>
+              <NavLink className={navLinkClass} to="/blogs">Blogs</NavLink>
             </li>
             <li className="nav-item">
-              <a
-                className="nav-link"
-                href="#contact"
-                onClick={e => {
-                  e.preventDefault();
-                  setPage("contact");
-                }}
-              >
-                Contact Me
-              </a>
+              <NavLink className={navLinkClass} to="/contact">Contact Me</NavLink>
             </li>
             <li className="nav-item">
               <a
@@ -93,16 +53,7 @@ const Header = ({ darkMode, setDarkMode, setPage }) => {
               </a>
             </li>
             <li className="nav-item">
-              <a
-                className="nav-link"
-                href="#gallery"
-                onClick={e => {
-                  e.preventDefault();
-                  setPage("gallery");
-                }}
-              >
-                Gallery
-              </a>
+              <NavLink className={navLinkClass} to="/gallery">Gallery</NavLink>
             </li>
           </ul>
           <button

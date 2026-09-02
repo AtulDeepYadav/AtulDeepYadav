@@ -1,15 +1,17 @@
-import React, { useState } from "react";
-import blogs from "./Blogs.json";
+import React, { useEffect, useState } from "react";
+import { useNavigate, useOutletContext, useParams } from "react-router-dom";
+import blogs from "../data/Blogs.json";
 import { Modal, Button } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 const getUnique = (arr, key) => [...new Set(arr.map(item => item[key]))];
 
-const Blogs = ({ darkMode }) => {
+const Blogs = () => {
+  const { darkMode } = useOutletContext();
+  const { slug } = useParams();
+  const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedYear, setSelectedYear] = useState("All");
-  const [showModal, setShowModal] = useState(false);
-  const [selectedBlog, setSelectedBlog] = useState(null);
 
   const categories = ["All", ...getUnique(blogs, "category")];
   const years = ["All", ...getUnique(blogs, blog => new Date(blog.date).getFullYear())];
@@ -20,15 +22,17 @@ const Blogs = ({ darkMode }) => {
     return matchCategory && matchYear;
   });
 
-  const handleOpenModal = (blog) => {
-    setSelectedBlog(blog);
-    setShowModal(true);
-  };
+  const selectedBlog = slug ? blogs.find(b => b.slug === slug) : null;
+  const showModal = Boolean(slug);
 
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setSelectedBlog(null);
-  };
+  useEffect(() => {
+    if (slug && !selectedBlog) {
+      navigate("/blogs", { replace: true });
+    }
+  }, [slug, selectedBlog, navigate]);
+
+  const handleOpenModal = (blog) => navigate(`/blogs/${blog.slug}`);
+  const handleCloseModal = () => navigate("/blogs");
 
   return (
     <div className={`container py-4 ${darkMode ? "bg-dark text-white" : "bg-light text-dark"}`}>
@@ -126,6 +130,16 @@ const Blogs = ({ darkMode }) => {
                 <span className="text-muted small">{new Date(selectedBlog.date).toLocaleDateString()}</span>
               </div>
               <p className="mt-3">{selectedBlog.summary}</p>
+              {selectedBlog.link && (
+                <a
+                  href={selectedBlog.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-info fw-semibold mt-2"
+                >
+                  Read Full Post
+                </a>
+              )}
             </Modal.Body>
             <Modal.Footer>
               <Button variant={darkMode ? "secondary" : "light"} onClick={handleCloseModal}>

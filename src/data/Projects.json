@@ -1,5 +1,6 @@
 [
   {
+    "slug": "ai-chatbot",
     "title": "AI Chatbot",
     "shortDescription": "A conversational AI chatbot for customer support.",
     "detailedDescription": "This project is an AI-powered chatbot that helps users with FAQs and customer support, built using Python, TensorFlow, and React. It integrates with various platforms and provides real-time responses.",
@@ -15,6 +16,7 @@
     "link": "https://github.com/yourusername/ai-chatbot"
   },
   {
+    "slug": "task-manager-app",
     "title": "Task Manager App",
     "shortDescription": "A productivity app to manage daily tasks and deadlines.",
     "detailedDescription": "A full-stack web application for managing tasks, deadlines, and reminders. Built with Node.js, Express, MongoDB, and React. Features include calendar integration and notifications.",
@@ -30,6 +32,7 @@
     "link": "https://github.com/yourusername/task-manager"
   },
   {
+    "slug": "portfolio-website",
     "title": "Portfolio Website",
     "shortDescription": "A personal portfolio website to showcase my work.",
     "detailedDescription": "A responsive portfolio website built with React and Bootstrap to display my projects, resume, and contact information. Includes a blog section and dynamic project gallery.",
