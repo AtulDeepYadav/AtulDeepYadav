@@ -18,7 +18,7 @@ const timelineEvents = [
     year: "2020",
     title: "Sample Event With Image",
     description: "This is an example event with an image.",
-    image: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=facearea&w=256&q=80",
+    image: "/placeholder.svg",
   },
   // Add more events here as you update your life events
 ];

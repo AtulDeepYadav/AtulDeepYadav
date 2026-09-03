@@ -4,10 +4,10 @@
     "title": "AI Chatbot",
     "shortDescription": "A conversational AI chatbot for customer support.",
     "detailedDescription": "This project is an AI-powered chatbot that helps users with FAQs and customer support, built using Python, TensorFlow, and React. It integrates with various platforms and provides real-time responses.",
-    "image": "https://via.placeholder.com/300x300?text=AI+Chatbot",
+    "image": "/placeholder.svg",
     "images": [
-      "https://via.placeholder.com/600x350?text=Chatbot+UI",
-      "https://via.placeholder.com/600x350?text=Chatbot+Backend"
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "technologies": "Python, TensorFlow, React, Node.js",
     "contribution": "Designed the conversation flow, implemented backend APIs, and integrated the chatbot with the frontend.",
@@ -20,10 +20,10 @@
     "title": "Task Manager App",
     "shortDescription": "A productivity app to manage daily tasks and deadlines.",
     "detailedDescription": "A full-stack web application for managing tasks, deadlines, and reminders. Built with Node.js, Express, MongoDB, and React. Features include calendar integration and notifications.",
-    "image": "https://via.placeholder.com/300x300?text=Task+Manager",
+    "image": "/placeholder.svg",
     "images": [
-      "https://via.placeholder.com/600x350?text=Task+List",
-      "https://via.placeholder.com/600x350?text=Calendar+View"
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "technologies": "Node.js, Express, MongoDB, React",
     "contribution": "Developed the backend REST API, implemented authentication, and created the calendar view.",
@@ -36,10 +36,10 @@
     "title": "Portfolio Website",
     "shortDescription": "A personal portfolio website to showcase my work.",
     "detailedDescription": "A responsive portfolio website built with React and Bootstrap to display my projects, resume, and contact information. Includes a blog section and dynamic project gallery.",
-    "image": "https://via.placeholder.com/300x300?text=Portfolio+Website",
+    "image": "/placeholder.svg",
     "images": [
-      "https://via.placeholder.com/600x350?text=Home+Page",
-      "https://via.placeholder.com/600x350?text=Projects+Section"
+      "/placeholder.svg",
+      "/placeholder.svg"
     ],
     "technologies": "React, Bootstrap, Netlify",
     "contribution": "Designed the UI/UX, implemented responsive layouts, and set up continuous deployment.",

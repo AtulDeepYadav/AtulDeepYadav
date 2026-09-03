@@ -61,7 +61,7 @@ const Home = () => {
               </div>
               <div className="col-md-4 text-center">
                 <img
-                  src="https://via.placeholder.com/220?text=Your+Photo"
+                  src="/placeholder.svg"
                   alt="Atul Deep Yadav"
                   className="img-fluid rounded"
                   style={{
