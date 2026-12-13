@@ -1,39 +1,38 @@
 import { useEffect, useState } from "react";
-import { supabase } from "../lib/supabaseClient";
+import { supabase, isSupabaseConfigured } from "../lib/supabaseClient";
+import { normalizeSettings, fallbackSettings } from "../lib/content";
 
-// site_settings is a key/value table (see supabase/schema.sql). This hook returns
-// it collapsed into a plain { [key]: value } object for easy destructuring, e.g.
-// const { settings } = useSiteSettings(); settings.hero_tagline
+// Site-wide settings (tagline, bio, contact email, resume, social links) as one
+// object. Fetched once in Layout and passed down, rather than per page.
 export function useSiteSettings() {
-  const [settings, setSettings] = useState({});
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [state, setState] = useState({
+    settings: fallbackSettings,
+    loading: isSupabaseConfigured,
+    error: null,
+  });
 
   useEffect(() => {
+    if (!isSupabaseConfigured) return undefined;
     let cancelled = false;
 
-    async function fetchSettings() {
-      setLoading(true);
-      const { data, error } = await supabase.from("site_settings").select("*");
+    supabase
+      .from("site_settings")
+      .select("*")
+      .then(({ data, error }) => {
+        if (cancelled) return;
+        if (error) {
+          // eslint-disable-next-line no-console
+          console.error("Failed to load site_settings:", error);
+          setState({ settings: fallbackSettings, loading: false, error });
+        } else {
+          setState({ settings: normalizeSettings(data), loading: false, error: null });
+        }
+      });
 
-      if (cancelled) return;
-      if (error) {
-        setError(error);
-      } else {
-        const map = {};
-        (data || []).forEach((row) => {
-          map[row.key] = row.value;
-        });
-        setSettings(map);
-      }
-      setLoading(false);
-    }
-
-    fetchSettings();
     return () => {
       cancelled = true;
     };
   }, []);
 
-  return { settings, loading, error };
+  return state;
 }

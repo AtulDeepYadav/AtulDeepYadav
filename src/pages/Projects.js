@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
-import projects from "../data/Projects.json";
+import { useProjects } from "../hooks/useProjects";
+import ContentState from "../components/ContentState";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -20,16 +21,19 @@ const Projects = () => {
   const { darkMode } = useOutletContext();
   const { slug } = useParams();
   const navigate = useNavigate();
+  const projectsQuery = useProjects();
+  const { projects, loading } = projectsQuery;
 
   const selectedProject = slug ? projects.find(p => p.slug === slug) : null;
-  const showModal = Boolean(slug);
+  const showModal = Boolean(selectedProject);
 
-  // Unknown slug -> bounce back to the grid instead of showing an empty modal
+  // Unknown slug -> bounce back to the grid instead of showing an empty modal.
+  // Wait for the data first, or every deep link would bounce while it loads.
   useEffect(() => {
-    if (slug && !selectedProject) {
+    if (!loading && slug && !selectedProject) {
       navigate("/projects", { replace: true });
     }
-  }, [slug, selectedProject, navigate]);
+  }, [loading, slug, selectedProject, navigate]);
 
   const handleOpenModal = (project) => navigate(`/projects/${project.slug}`);
   const handleCloseModal = () => navigate("/projects");
@@ -37,9 +41,10 @@ const Projects = () => {
   return (
     <div className="container py-4">
       <h2 className="fw-bold mb-4 text-center">Projects</h2>
+      <ContentState {...projectsQuery} empty={projects.length === 0} what="projects" emptyText="Projects coming soon." />
       <div className="row g-4 justify-content-center">
-        {projects.map((project, idx) => (
-          <div key={idx} className="col-12 col-md-6 col-lg-4 d-flex flex-column">
+        {projects.map((project) => (
+          <div key={project.slug} className="col-12 col-md-6 col-lg-4 d-flex flex-column">
             <div
               className={`card shadow border-0 w-100 ${darkMode ? "bg-secondary text-white" : ""}`}
               style={{ cursor: "pointer", borderRadius: "1rem" }}
@@ -47,7 +52,7 @@ const Projects = () => {
               aria-label={`Open details for ${project.title}`}
             >
               <img
-                src={Array.isArray(project.images) ? project.images[0] : project.image}
+                src={project.cover}
                 alt={project.title}
                 className="card-img-top"
                 style={{
@@ -92,7 +97,7 @@ const Projects = () => {
             </Modal.Header>
             <Modal.Body>
               {/* 1. Photo image slider */}
-              {selectedProject.images && selectedProject.images.length > 0 ? (
+              {selectedProject.images.length > 1 ? (
                 <Slider {...sliderSettings}>
                   {selectedProject.images.map((img, idx) => (
                     <div key={idx} className="d-flex justify-content-center">
@@ -112,7 +117,7 @@ const Projects = () => {
                 </Slider>
               ) : (
                 <img
-                  src={selectedProject.image}
+                  src={selectedProject.images[0]}
                   alt={selectedProject.title}
                   style={{
                     width: "100%",
@@ -127,12 +132,16 @@ const Projects = () => {
                 {/* 2. Project title */}
                 <h4 className="fw-bold">{selectedProject.title}</h4>
                 {/* 3. Project Description in short and in detail */}
-                <p>
-                  <strong>Short Description:</strong> {selectedProject.shortDescription}
-                </p>
-                <p>
-                  <strong>Detailed Description:</strong> {selectedProject.detailedDescription}
-                </p>
+                {selectedProject.shortDescription && (
+                  <p>
+                    <strong>Short Description:</strong> {selectedProject.shortDescription}
+                  </p>
+                )}
+                {selectedProject.detailedDescription && (
+                  <p style={{ whiteSpace: "pre-line" }}>
+                    <strong>Detailed Description:</strong> {selectedProject.detailedDescription}
+                  </p>
+                )}
                 {/* 4. Technologies used */}
                 {selectedProject.technologies && (
                   <p>

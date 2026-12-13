@@ -4,7 +4,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 
 const navLinkClass = ({ isActive }) => `nav-link${isActive ? " active fw-semibold" : ""}`;
 
-const Header = ({ darkMode, setDarkMode }) => {
+const Header = ({ darkMode, setDarkMode, resumeUrl }) => {
   const handleToggle = () => setDarkMode((prev) => !prev);
 
   return (
@@ -42,16 +42,13 @@ const Header = ({ darkMode, setDarkMode }) => {
             <li className="nav-item">
               <NavLink className={navLinkClass} to="/contact">Contact Me</NavLink>
             </li>
-            <li className="nav-item">
-              <a
-                className="nav-link"
-                href="https://github.com/AtulDeepYadav/AtulDeepYadav/raw/main/ADY_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Resume
-              </a>
-            </li>
+            {resumeUrl && (
+              <li className="nav-item">
+                <a className="nav-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+                  Resume
+                </a>
+              </li>
+            )}
             <li className="nav-item">
               <NavLink className={navLinkClass} to="/gallery">Gallery</NavLink>
             </li>

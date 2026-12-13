@@ -1,14 +1,23 @@
 import React from "react";
 import { Link, useOutletContext } from "react-router-dom";
 import Projectslider from "../components/ProjectSlider";
-import blogs from "../data/Blogs.json";
-import galleryImages from "../data/Gallery.json";
+import ContentState from "../components/ContentState";
+import HighlightName from "../components/HighlightName";
+import { useProjects } from "../hooks/useProjects";
+import { useBlogs } from "../hooks/useBlogs";
+import { useGalleryImages } from "../hooks/useGalleryImages";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const Home = () => {
-  const { darkMode } = useOutletContext();
+  const { darkMode, settings } = useOutletContext();
+  const projectsQuery = useProjects();
+  const blogsQuery = useBlogs();
+  const galleryQuery = useGalleryImages();
+  const { projects } = projectsQuery;
+  const { blogs } = blogsQuery;
+  const { images: galleryImages } = galleryQuery;
 
   // Slider settings for gallery (show 2 or 3 images at once if possible)
   const gallerySliderSettings = {
@@ -41,7 +50,7 @@ const Home = () => {
       <section id="home" className="mb-5 text-center">
         <h1 className="display-4 fw-bold">Welcome to My Portfolio</h1>
         <p className="lead mx-auto" style={{ maxWidth: 600 }}>
-          Hi, I'm <span className="text-info fw-semibold">Atul Deep Yadav</span>, a passionate product-focused engineer. Explore my work, resume, and blogs below!
+          <HighlightName text={settings.heroTagline} />
         </p>
       </section>
 
@@ -52,8 +61,7 @@ const Home = () => {
               <div className="col-md-8">
                 <h2 className="card-title fw-bold">About Me</h2>
                 <p className="card-text fs-5">
-                  I’m an engineer-turned-MBA candidate at IIM Lucknow with 3+ years at L&T, driving digital transformation in water infrastructure projects.
-                  I’m passionate about solving real-world problems through a blend of technology, product thinking, and user empathy.
+                  {settings.aboutBio[0]}
                 </p>
                 <Link to="/about" className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold`}>
                   More About Me
@@ -82,7 +90,8 @@ const Home = () => {
         <div className={`card shadow border-0 ${darkMode ? "bg-secondary text-white" : ""}`}>
           <div className="card-body">
             <h2 className="fw-bold mb-4">Projects</h2>
-            <Projectslider darkMode={darkMode} />
+            <ContentState {...projectsQuery} empty={projects.length === 0} what="projects" emptyText="Projects coming soon." />
+            {projects.length > 0 && <Projectslider darkMode={darkMode} projects={projects} />}
             <div className="d-flex justify-content-center mt-3">
               <Link to="/projects" className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold mt-3`}>
                 View All Projects
@@ -96,9 +105,10 @@ const Home = () => {
         <div className={`card shadow border-0 ${darkMode ? "bg-secondary text-white" : ""}`}>
           <div className="card-body">
             <h2 className="card-title fw-bold">Blogs</h2>
+            <ContentState {...blogsQuery} empty={blogs.length === 0} what="blogs" emptyText="Blog posts coming soon." />
             <ul className="fs-5 mt-3">
-              {blogs.slice(0, 3).map((blog, idx) => (
-                <li key={idx}>
+              {blogs.slice(0, 3).map((blog) => (
+                <li key={blog.slug}>
                   <Link to={`/blogs/${blog.slug}`} className="link-info">
                     {blog.title}
                   </Link>
@@ -114,7 +124,9 @@ const Home = () => {
         <div className={`card shadow border-0 py-2 ${darkMode ? "bg-secondary text-white" : ""}`}>
           <div className="card-body">
             <h2 className="fw-bold mb-3">Gallery</h2>
-            <Slider {...gallerySliderSettings}>
+            <ContentState {...galleryQuery} empty={galleryImages.length === 0} what="the gallery" emptyText="Photos coming soon." />
+            {galleryImages.length > 0 && (
+            <Slider {...gallerySliderSettings} infinite={galleryImages.length > 3}>
               {galleryImages.map((img, idx) => (
                 <div key={idx} className="px-3">
                   <div
@@ -134,7 +146,7 @@ const Home = () => {
                   >
                     <img
                       src={img.src}
-                      alt={`Gallery ${idx + 1}`}
+                      alt={img.alt || `Gallery ${idx + 1}`}
                       style={{
                         width: "100%",
                         height: 220,
@@ -157,6 +169,7 @@ const Home = () => {
                 </div>
               ))}
             </Slider>
+            )}
           </div>
         </div>
       </section>

@@ -14,6 +14,8 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
-export const supabase = createClient(supabaseUrl || "", supabaseAnonKey || "");
-
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
+
+// null when not configured: createClient throws on an empty URL, which would take
+// the whole site down. Callers check isSupabaseConfigured before using it.
+export const supabase = isSupabaseConfigured ? createClient(supabaseUrl, supabaseAnonKey) : null;

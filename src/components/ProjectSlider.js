@@ -2,7 +2,6 @@ import React from "react";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
-import projects from "../data/Projects.json";
 
 const arrowButtonStyle = {
   zIndex: 2,
@@ -87,14 +86,15 @@ const sliderSettings = {
   nextArrow: <CustomNextArrow />,
 };
 
-const ProjectSlider = ({ darkMode }) => (
+const ProjectSlider = ({ darkMode, projects }) => (
   <div
     id="projectsCarousel"
     style={{ width: "100%", position: "relative" }}
   >
-    <Slider {...sliderSettings}>
-      {projects.map((project, idx) => (
-        <div key={idx}>
+    {/* infinite looping clones slides, which looks broken with fewer slides than fit on screen */}
+    <Slider {...sliderSettings} infinite={projects.length > 3}>
+      {projects.map((project) => (
+        <div key={project.slug}>
           <div className="row justify-content-center">
             <div className="col-12 d-flex justify-content-center">
               <div
@@ -102,7 +102,7 @@ const ProjectSlider = ({ darkMode }) => (
                 style={{ width: "300px" }}
               >
                 <img
-                  src={project.image}
+                  src={project.cover}
                   className="card-img-top"
                   alt={project.title}
                   style={{

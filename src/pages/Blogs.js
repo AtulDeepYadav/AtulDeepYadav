@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate, useOutletContext, useParams } from "react-router-dom";
-import blogs from "../data/Blogs.json";
+import { useBlogs } from "../hooks/useBlogs";
+import ContentState from "../components/ContentState";
 import { Modal, Button } from "react-bootstrap";
 import "bootstrap/dist/css/bootstrap.min.css";
 
-const getUnique = (arr, key) => [...new Set(arr.map(item => item[key]))];
+// Distinct non-empty values of pick(item).
+const getUnique = (arr, pick) => [...new Set(arr.map(pick).filter(Boolean))];
+const blogYear = blog => (blog.date ? String(new Date(blog.date).getFullYear()) : null);
+const formatDate = date => (date ? new Date(date).toLocaleDateString() : null);
 
 const Blogs = () => {
   const { darkMode } = useOutletContext();
@@ -12,24 +16,27 @@ const Blogs = () => {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedYear, setSelectedYear] = useState("All");
+  const blogsQuery = useBlogs();
+  const { blogs, loading } = blogsQuery;
 
-  const categories = ["All", ...getUnique(blogs, "category")];
-  const years = ["All", ...getUnique(blogs, blog => new Date(blog.date).getFullYear())];
+  const categories = ["All", ...getUnique(blogs, blog => blog.category)];
+  const years = ["All", ...getUnique(blogs, blogYear).sort().reverse()];
 
   const filteredBlogs = blogs.filter(blog => {
     const matchCategory = selectedCategory === "All" || blog.category === selectedCategory;
-    const matchYear = selectedYear === "All" || new Date(blog.date).getFullYear().toString() === selectedYear.toString();
+    const matchYear = selectedYear === "All" || blogYear(blog) === selectedYear;
     return matchCategory && matchYear;
   });
 
   const selectedBlog = slug ? blogs.find(b => b.slug === slug) : null;
-  const showModal = Boolean(slug);
+  const showModal = Boolean(selectedBlog);
 
+  // Wait for the data before treating a slug as unknown.
   useEffect(() => {
-    if (slug && !selectedBlog) {
+    if (!loading && slug && !selectedBlog) {
       navigate("/blogs", { replace: true });
     }
-  }, [slug, selectedBlog, navigate]);
+  }, [loading, slug, selectedBlog, navigate]);
 
   const handleOpenModal = (blog) => navigate(`/blogs/${blog.slug}`);
   const handleCloseModal = () => navigate("/blogs");
@@ -61,12 +68,13 @@ const Blogs = () => {
           </select>
         </div>
       </div>
+      <ContentState {...blogsQuery} empty={blogs.length === 0} what="blogs" emptyText="Blog posts coming soon." />
       <div className="row g-4">
-        {filteredBlogs.length === 0 ? (
+        {blogs.length > 0 && filteredBlogs.length === 0 ? (
           <div className="text-center">No blogs found for selected filters.</div>
         ) : (
-          filteredBlogs.map((blog, idx) => (
-            <div key={idx} className="col-12 col-md-6 col-lg-4 d-flex">
+          filteredBlogs.map((blog) => (
+            <div key={blog.slug} className="col-12 col-md-6 col-lg-4 d-flex">
               <div className={`card shadow border-0 w-100 ${darkMode ? "bg-secondary text-white" : ""}`}>
                 <img
                   src={blog.image}
@@ -83,8 +91,8 @@ const Blogs = () => {
                   <h5 className="card-title fw-bold">{blog.title}</h5>
                   <p className="card-text">{blog.summary}</p>
                   <div className="mb-2">
-                    <span className="badge bg-info text-dark me-2">{blog.category}</span>
-                    <span className="text-muted small">{new Date(blog.date).toLocaleDateString()}</span>
+                    {blog.category && <span className="badge bg-info text-dark me-2">{blog.category}</span>}
+                    <span className="text-muted small">{formatDate(blog.date)}</span>
                   </div>
                   <Button
                     variant={darkMode ? "info" : "primary"}
@@ -126,8 +134,8 @@ const Blogs = () => {
                 }}
               />
               <div className="mb-2">
-                <span className="badge bg-info text-dark me-2">{selectedBlog.category}</span>
-                <span className="text-muted small">{new Date(selectedBlog.date).toLocaleDateString()}</span>
+                {selectedBlog.category && <span className="badge bg-info text-dark me-2">{selectedBlog.category}</span>}
+                <span className="text-muted small">{formatDate(selectedBlog.date)}</span>
               </div>
               <p className="mt-3">{selectedBlog.summary}</p>
               {selectedBlog.link && (

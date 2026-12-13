@@ -5,7 +5,7 @@ import { supabase } from "./supabaseClient";
  * URL. Returns null if path is falsy so callers can fall back to a placeholder.
  */
 export function getPublicUrl(bucket, path) {
-  if (!path) return null;
+  if (!path || !supabase) return null;
   const { data } = supabase.storage.from(bucket).getPublicUrl(path);
   return data?.publicUrl || null;
 }

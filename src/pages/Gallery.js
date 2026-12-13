@@ -1,9 +1,12 @@
 import React from "react";
 import { useOutletContext } from "react-router-dom";
-import galleryImages from "../data/Gallery.json";
+import { useGalleryImages } from "../hooks/useGalleryImages";
+import ContentState from "../components/ContentState";
 
 const Gallery = () => {
   const { darkMode } = useOutletContext();
+  const galleryQuery = useGalleryImages();
+  const { images: galleryImages } = galleryQuery;
 
   return (
     <main
@@ -31,7 +34,7 @@ const Gallery = () => {
                     >
                       <img
                         src={img.src}
-                        alt={`Gallery ${idx + 1}`}
+                        alt={img.alt || `Gallery ${idx + 1}`}
                         style={{ width: "100%", height: "100%", objectFit: "cover" }}
                       />
                     </div>
@@ -41,11 +44,7 @@ const Gallery = () => {
                   </div>
                 ))}
               </div>
-              {galleryImages.length === 0 && (
-                <div className="text-center text-muted mt-4" style={{ fontSize: "0.95rem" }}>
-                  (Add your best photos and descriptions in <code>Gallery.json</code>)
-                </div>
-              )}
+              <ContentState {...galleryQuery} empty={galleryImages.length === 0} what="the gallery" emptyText="Photos coming soon." />
             </div>
           </div>
         </div>

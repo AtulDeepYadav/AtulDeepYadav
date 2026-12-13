@@ -1,30 +1,17 @@
 import React from "react";
-import { useOutletContext } from "react-router-dom";
-
-const timelineEvents = [
-  {
-    year: "1999",
-    title: "Born",
-    description: "Born in India. The journey begins!",
-    image: null,
-  },
-  {
-    year: "2000",
-    title: "First Steps",
-    description: "Started exploring the world, one step at a time.",
-    image: null,
-  },
-  {
-    year: "2020",
-    title: "Sample Event With Image",
-    description: "This is an example event with an image.",
-    image: "/placeholder.svg",
-  },
-  // Add more events here as you update your life events
-];
+import { Link, useOutletContext } from "react-router-dom";
+import ContentState from "../components/ContentState";
+import HighlightName from "../components/HighlightName";
+import { useGalleryImages } from "../hooks/useGalleryImages";
+import { useTimelineEvents } from "../hooks/useTimelineEvents";
 
 const About = () => {
-  const { darkMode } = useOutletContext();
+  const { darkMode, settings } = useOutletContext();
+  const galleryQuery = useGalleryImages();
+  const timelineQuery = useTimelineEvents();
+  const { images: galleryImages } = galleryQuery;
+  // Stored oldest-first; shown newest at the top.
+  const { events: timelineEvents } = timelineQuery;
 
   return (
     <main
@@ -38,30 +25,30 @@ const About = () => {
               <h1 className="card-title fw-bold mb-4" style={{ fontSize: "2.5rem", letterSpacing: "-1px" }}>
                 About Me
               </h1>
-              <p className="card-text fs-5 mb-4">
-                Hi, I'm <span className="text-info fw-semibold">Atul Deep Yadav</span>, an engineer-turned-MBA candidate at IIM Lucknow with 3+ years of experience at L&T, where I drove digital transformation in water infrastructure projects.
-              </p>
-              <p className="card-text fs-5 mb-4">
-                I am passionate about solving real-world problems through a blend of technology, product thinking, and user empathy. My journey has taken me from engineering to management, and I thrive at the intersection of business and technology.
-              </p>
-              <p className="card-text fs-5 mb-4">
-                I enjoy exploring robotics, AI, and building human-like bots as side projects. I believe in continuous learning and love collaborating with diverse teams to create meaningful impact.
-              </p>
-              <div className="mt-4">
-                <a
-                  href="mailto:atuldeepyadav@gmail.com"
-                  className="btn btn-outline-info fw-semibold px-4"
-                >
-                  Contact Me
-                </a>
-                <a
-                  href="https://github.com/AtulDeepYadav/AtulDeepYadav/raw/main/ADY_Resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-info fw-semibold px-4 ms-3"
-                >
-                  View Resume
-                </a>
+              {settings.aboutBio.map((paragraph, idx) => (
+                <p key={idx} className="card-text fs-5 mb-4">
+                  <HighlightName text={paragraph} />
+                </p>
+              ))}
+              <div className="mt-4 d-flex flex-wrap gap-3">
+                {settings.contactEmail && (
+                  <a
+                    href={`mailto:${settings.contactEmail}`}
+                    className="btn btn-outline-info fw-semibold px-4"
+                  >
+                    Contact Me
+                  </a>
+                )}
+                {settings.resumeUrl && (
+                  <a
+                    href={settings.resumeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-info fw-semibold px-4"
+                  >
+                    View Resume
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -74,22 +61,19 @@ const About = () => {
           <div className={`card shadow border-0 ${darkMode ? "bg-secondary text-white" : ""}`} style={{ borderRadius: "1.5rem" }}>
             <div className="card-body p-4">
               <h2 className="fw-bold mb-4 text-center" style={{ letterSpacing: "-0.5px" }}>Gallery</h2>
+              <ContentState {...galleryQuery} empty={galleryImages.length === 0} what="photos" emptyText="Photos coming soon." />
               <div className="d-flex flex-wrap justify-content-center gap-4">
-                {/* Replace src with your photo URLs or import statements */}
-                <div style={{ width: 160, height: 160, borderRadius: "1rem", overflow: "hidden", background: "#eee" }}>
-                  {/* <img src="path/to/photo1.jpg" alt="Atul Deep Yadav" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> */}
-                </div>
-                <div style={{ width: 160, height: 160, borderRadius: "1rem", overflow: "hidden", background: "#eee" }}>
-                  {/* <img src="path/to/photo2.jpg" alt="Atul Deep Yadav" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> */}
-                </div>
-                <div style={{ width: 160, height: 160, borderRadius: "1rem", overflow: "hidden", background: "#eee" }}>
-                  {/* <img src="path/to/photo3.jpg" alt="Atul Deep Yadav" style={{ width: "100%", height: "100%", objectFit: "cover" }} /> */}
-                </div>
+                {galleryImages.slice(0, 3).map((img, idx) => (
+                  <div key={idx} style={{ width: 160, height: 160, borderRadius: "1rem", overflow: "hidden", background: "#eee" }}>
+                    <img src={img.src} alt={img.alt || `Gallery ${idx + 1}`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                  </div>
+                ))}
               </div>
-              <div className="text-center mt-3 text-muted" style={{ fontSize: "0.95rem" }}>
-                {/* Add or update your photos above */}
-                (Add your best photos here)
-              </div>
+              {galleryImages.length > 3 && (
+                <div className="text-center mt-3">
+                  <Link to="/gallery" className="link-info">See all photos</Link>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -119,10 +103,12 @@ const About = () => {
                   {[...timelineEvents].reverse().map((event, idx) => (
                     <li key={idx} className="mb-5 d-flex align-items-start" style={{ position: "relative" }}>
                       <div style={{
-                        width: 40,
+                        // Grows into a pill for longer labels like "2021-2024".
                         minWidth: 40,
                         height: 40,
-                        borderRadius: "50%",
+                        padding: "0 10px",
+                        whiteSpace: "nowrap",
+                        borderRadius: 20,
                         background: "#ffd180",
                         color: "#0a174e",
                         display: "flex",
@@ -157,12 +143,9 @@ const About = () => {
                       </div>
                     </li>
                   ))}
-                  {/* Add more <li> for future events */}
                 </ul>
               </div>
-              <div className="text-center text-muted mt-4" style={{ fontSize: "0.95rem" }}>
-                (Update your timeline events in the code as your journey grows!)
-              </div>
+              <ContentState {...timelineQuery} empty={timelineEvents.length === 0} what="the timeline" emptyText="Timeline coming soon." />
             </div>
           </div>
         </div>
