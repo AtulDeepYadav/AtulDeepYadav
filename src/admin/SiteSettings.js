@@ -3,7 +3,7 @@ import { supabase } from "../lib/supabaseClient";
 import { getPublicUrl, uploadFile, deleteFile } from "../lib/storage";
 import { friendlyError } from "./resources";
 
-const SOCIALS = ["linkedin", "github", "medium", "twitter", "instagram", "facebook", "youtube"];
+const SOCIALS = ["linkedin", "github", "twitter", "instagram", "facebook", "youtube"];
 const RESUME_BUCKET = "resume";
 
 // Edits the key/value rows in site_settings (see supabase/schema.sql for the shape

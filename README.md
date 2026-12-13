@@ -2,7 +2,7 @@
 
 Engineer-turned-MBA candidate at **IIM Lucknow**, with 3+ years at **L&T** driving digital transformation in water infrastructure projects. I like solving real-world problems with a mix of technology, product thinking and user empathy, and on the side I tinker with robotics, AI and human-like bots.
 
-- ✍️ Writing on [Medium](https://medium.com/@atuldeepyadav)
+- ✍️ Writing at [atuldeepyadav.vercel.app/blogs](https://atuldeepyadav.vercel.app/blogs)
 - 💼 [LinkedIn](https://www.linkedin.com/in/atuldeepyadav/) · 🐦 [Twitter](https://twitter.com/atuldeepyadav) · ▶️ [YouTube](https://www.youtube.com/@atuldeepyadav)
 - 📫 atuldeepyadav@gmail.com
 

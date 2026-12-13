@@ -153,7 +153,8 @@ const Home = () => {
           )}
         </Reveal>
 
-        {/* ---------- blogs ---------- */}
+        {/* ---------- blogs (shown once there are posts) ---------- */}
+        {blogs.length > 0 && (
         <Reveal as="section" className="panel">
           <div className="panel-head">
             <h2 className="panel-title">Blogs</h2>
@@ -161,7 +162,6 @@ const Home = () => {
               All posts <i className="bi bi-arrow-right" />
             </Link>
           </div>
-          <ContentState {...blogsQuery} empty={blogs.length === 0} what="blogs" emptyText="Blog posts coming soon." icon="bi-pencil" />
           <div>
             {latestBlogs.map((blog) => (
               <Link key={blog.slug} to={`/blogs/${blog.slug}`} className="blog-row">
@@ -170,11 +170,12 @@ const Home = () => {
                   <h3 className="blog-title">{blog.title}</h3>
                   <p>{blog.summary}</p>
                 </div>
-                <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                <i className="bi bi-arrow-right" aria-hidden="true" />
               </Link>
             ))}
           </div>
         </Reveal>
+        )}
 
         <Subscribe />
 

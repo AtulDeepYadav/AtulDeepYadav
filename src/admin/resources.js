@@ -47,7 +47,7 @@ export const resources = {
       { name: "category", label: "Category", type: "text" },
       { name: "published_date", label: "Published date", type: "date" },
       { name: "body", label: "Post (Markdown)", type: "textarea", rows: 20, help: "Write the full post here and it is published on your site. Markdown works: ## Heading, **bold**, *italic*, [link](https://...), - bullet lists, > quotes. Leave empty to link out to the article link below instead." },
-      { name: "external_link", label: "Article link (optional: Medium, LinkedIn, etc.)", type: "url", help: "Used only when the post above is empty." },
+      { name: "external_link", label: "External link (optional)", type: "url", help: "Only used when the post above is empty: the post then links to this page instead." },
       { name: "cover_image_path", label: "Cover image", type: "image" },
       published,
     ],

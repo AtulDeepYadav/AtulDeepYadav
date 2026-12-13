@@ -7,7 +7,6 @@ import { identity } from "../data/profile";
 export const SOCIALS = [
   { key: "linkedin", icon: "bi-linkedin", title: "LinkedIn" },
   { key: "github", icon: "bi-github", title: "GitHub" },
-  { key: "medium", icon: "bi-medium", title: "Medium" },
   { key: "twitter", icon: "bi-twitter-x", title: "X (Twitter)" },
   { key: "instagram", icon: "bi-instagram", title: "Instagram" },
   { key: "facebook", icon: "bi-facebook", title: "Facebook" },

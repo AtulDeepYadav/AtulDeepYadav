@@ -46,7 +46,7 @@ create table if not exists public.blogs (
   cover_image_path text,
   external_link text,
   -- Full post in Markdown. When set, the post is read on this site; otherwise
-  -- the post links out to external_link (e.g. Medium).
+  -- the post links out to external_link.
   body text,
   display_order int not null default 0,
   is_published boolean not null default true
@@ -209,7 +209,7 @@ insert into public.site_settings (key, value) values
   ('about_bio', '["I''m an MBA candidate at IIM Lucknow (Class of 2027) and a mechanical engineer from Aligarh Muslim University. Before the MBA I spent almost four years at Larsen & Toubro, executing ₹3,000 Cr of rural water-supply projects under the Jal Jeevan Mission that now bring tap water to more than 8 lakh people in Rajasthan.","At L&T I learned that operations problems are usually information problems. Site progress reached managers a day late, approvals waited on paper, and cash got stuck between teams. So I built the tools to fix it: a real-time progress tracker, an e-Sign workflow and a review rhythm that accelerated ₹73 Cr of collections. That work earned me a fast-track promotion, two Top Performer ratings and the role of L&T Digital Ambassador.","I''ve always built things on the side: robots that won national contests at AMU, an ed-tech platform that reached 17K+ users, and EnnJoy, a micro-events start-up that won Pitch Fest 2026 at IIM Lucknow. Most recently I interned at Miebach Consulting, using AI agents to speed up supply-chain diagnostics.","This site is where I keep it all together: the work so far, what I write, and short updates as life moves. Off the clock you''ll find me in goal on a football pitch, at a chess board, or on a squash court."]'),
   ('resume_file_path', 'null'),
   ('contact_email', '"atuldeepyadav.ady@gmail.com"'),
-  ('social_links', '{"linkedin":"https://www.linkedin.com/in/atuldeepyadav/","github":"https://github.com/AtulDeepYadav","medium":"https://medium.com/@atuldeepyadav","twitter":"https://twitter.com/atuldeepyadav","instagram":"https://instagram.com/atuldeepyadav","facebook":"https://facebook.com/atuldeepyadav","youtube":"https://www.youtube.com/@atuldeepyadav"}'),
+  ('social_links', '{"linkedin":"https://www.linkedin.com/in/atuldeepyadav/","github":"https://github.com/AtulDeepYadav","twitter":"https://twitter.com/atuldeepyadav","instagram":"https://instagram.com/atuldeepyadav","facebook":"https://facebook.com/atuldeepyadav","youtube":"https://www.youtube.com/@atuldeepyadav"}'),
   ('now_page', '{"updated":"2026-12-14","body":"## Studying\n\nI''m in the final year of my MBA at **IIM Lucknow**, spending most of my time on strategy, operations and the ever-growing reading list that comes with them.\n\n## Writing\n\nI''m moving my writing to this site: notes on operations, supply chains, building products, and what I''m learning along the way. [Subscribe](/blogs) if you''d like new posts by email.\n\n## Playing\n\nFootball (usually in goal), chess, and squash or badminton whenever a court is free.\n\n---\n\n*This is a [now page](https://nownownow.com/about): what I''m focused on at this point in my life.*"}')
 on conflict (key) do nothing;
 
@@ -238,10 +238,7 @@ We tested demand offline first, running a cricket tournament for 150+ players fu
   ('affordable-dishwasher', '₹4,500 Mini Dishwasher', 'Design lead for a compact hot-water dishwasher, 88% cheaper than standard models.', 'At Innovate Solutions Enterprises I led the design of Uten-Matic, a compact dishwasher for metro-city households that cleans with water at up to 70°C.', 'CAD (200+ parts), CFD, prototyping and testing', 'Design lead: concept, CAD, CFD and 100+ hours of testing.', 'Hitting a ₹4,500 price point without compromising hot-water safety.', 'A ₹4,500 product, 88% cheaper than standard dishwashers.', 'https://innovates.co.in', 9)
 on conflict (slug) do nothing;
 
-insert into public.blogs (slug, title, summary, category, published_date, cover_image_path, external_link, display_order) values
-  ('why-every-pm-should-understand-engineering', 'Why Every Product Manager Should Understand Engineering', 'Why technical literacy makes product managers better partners, better prioritisers and better at saying no.', 'Product Management', '2024-05-10', null, 'https://medium.com/@atuldeepyadav/why-every-product-manager-should-understand-engineering-df1a617c6d09', 1),
-  ('lessons-from-leading-digital-transformation', 'Lessons from Leading Digital Transformation in Infra Projects', 'What I learned rolling out digital tools on remote water-infrastructure sites: adoption beats features.', 'Digital Transformation', '2023-11-22', null, 'https://medium.com/@atuldeepyadav/lessons-from-leading-digital-implementation-in-infra-56ff3ab44bc6', 2)
-on conflict (slug) do nothing;
+-- No seed rows for `blogs`: write the first post in the admin panel.
 
 insert into public.timeline_events (year, sort_key, title, description, is_published) values
   ('2017', 1, 'B.Tech, Aligarh Muslim University', 'Joined Mechanical Engineering and the AMU Roboclub.', true),

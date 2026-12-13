@@ -46,7 +46,7 @@ const Article = ({ post, others }) => {
         ) : (
           post.link && (
             <div className="panel mt-4">
-              <p className="mb-3">This post is published on Medium.</p>
+              <p className="mb-3">This post is published on another site.</p>
               <a href={post.link} target="_blank" rel="noopener noreferrer" className="btn-x btn-primary-x">
                 Read the full post <i className="bi bi-arrow-up-right" />
               </a>
@@ -116,7 +116,7 @@ const Blogs = () => {
             Notes from <em>the field</em>.
           </h1>
           <p className="lede">
-            Essays on operations, building products, and what I'm learning along the way.
+            Essays on operations, building products, and what I'm learning along the way. Subscribe below to get new posts by email.
           </p>
         </section>
 

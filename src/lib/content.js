@@ -168,7 +168,6 @@ export const fallbackSettings = {
   socialLinks: {
     linkedin: "https://www.linkedin.com/in/atuldeepyadav/",
     github: "https://github.com/AtulDeepYadav",
-    medium: "https://medium.com/@atuldeepyadav",
     twitter: "https://twitter.com/atuldeepyadav",
     instagram: "https://instagram.com/atuldeepyadav",
     facebook: "https://facebook.com/atuldeepyadav",

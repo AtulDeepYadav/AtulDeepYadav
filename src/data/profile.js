@@ -16,7 +16,6 @@ export const identity = {
   phone: "+91 81715 87973",
   phoneHref: "tel:+918171587973",
   secondaryEmail: "atuldeepyadav@gmail.com",
-  medium: "https://medium.com/@atuldeepyadav",
   currently: {
     label: "Currently",
     title: "MBA candidate, IIM Lucknow",
