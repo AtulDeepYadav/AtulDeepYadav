@@ -46,14 +46,34 @@ export const resources = {
       { name: "summary", label: "Summary", type: "textarea", rows: 3 },
       { name: "category", label: "Category", type: "text" },
       { name: "published_date", label: "Published date", type: "date" },
-      { name: "external_link", label: "Article link (Medium, etc.)", type: "url" },
+      { name: "body", label: "Post (Markdown)", type: "textarea", rows: 20, help: "Write the full post here and it is published on your site. Markdown works: ## Heading, **bold**, *italic*, [link](https://...), - bullet lists, > quotes. Leave empty to link out to the article link below instead." },
+      { name: "external_link", label: "Article link (optional: Medium, LinkedIn, etc.)", type: "url", help: "Used only when the post above is empty." },
       { name: "cover_image_path", label: "Cover image", type: "image" },
       published,
     ],
   },
 
+  updates: {
+    label: "Updates",
+    singular: "update",
+    table: "updates",
+    // Update images live alongside the gallery's (same public-read/owner-write policies).
+    bucket: "gallery-images",
+    orderField: "display_order",
+    titleField: "body",
+    subtitleField: "posted_on",
+    thumbField: "image_path",
+    fields: [
+      { name: "posted_on", label: "Date", type: "date", required: true, default: new Date().toISOString().slice(0, 10) },
+      { name: "body", label: "Update", type: "textarea", rows: 4, required: true, help: "One to three lines. You can use **bold**, *italic* and [link text](https://...)." },
+      { name: "link", label: "Link (optional)", type: "url" },
+      { name: "image_path", label: "Photo (optional)", type: "image" },
+      published,
+    ],
+  },
+
   gallery: {
-    label: "Gallery",
+    label: "Photo diary",
     singular: "image",
     table: "gallery_images",
     bucket: "gallery-images",
@@ -63,6 +83,8 @@ export const resources = {
     fields: [
       { name: "image_path", label: "Image", type: "image", required: true },
       { name: "description", label: "Caption", type: "textarea", rows: 2 },
+      { name: "taken_on", label: "Date", type: "date", help: "The photo diary is sorted by this date, newest first." },
+      { name: "location", label: "Place", type: "text", help: "e.g. IIM Lucknow, or Jaipur" },
       { name: "alt_text", label: "Alt text", type: "text", help: "Describes the image for screen readers." },
       published,
     ],

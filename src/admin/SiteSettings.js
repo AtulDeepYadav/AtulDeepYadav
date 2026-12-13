@@ -33,6 +33,8 @@ export default function SiteSettings() {
         contact_email: s.contact_email || "",
         resume_file_path: s.resume_file_path || null,
         social_links: { ...Object.fromEntries(SOCIALS.map((k) => [k, ""])), ...(s.social_links || {}) },
+        now_body: s.now_page?.body || "",
+        now_updated: s.now_page?.updated || "",
       });
     })();
   }, []);
@@ -70,6 +72,10 @@ export default function SiteSettings() {
       { key: "contact_email", value: form.contact_email.trim() },
       { key: "resume_file_path", value: form.resume_file_path },
       { key: "social_links", value: socials },
+      // Saving the Now page stamps today's date unless one was set by hand.
+      ...(form.now_body.trim()
+        ? [{ key: "now_page", value: { body: form.now_body.trim(), updated: form.now_updated || new Date().toISOString().slice(0, 10) } }]
+        : []),
     ].map((r) => ({ ...r, updated_at: now }));
 
     const { error } = await supabase.from("site_settings").upsert(rows);
@@ -109,6 +115,21 @@ export default function SiteSettings() {
           <textarea id="bio" className="form-control" rows={8}
             value={form.about_bio} onChange={(e) => set("about_bio", e.target.value)} />
           <div className="form-text">Leave a blank line between paragraphs.</div>
+        </div>
+      </div>
+
+      <div className="card card-body mb-3">
+        <h2 className="h6 text-uppercase text-muted">Now page</h2>
+        <div className="mb-3">
+          <label htmlFor="now" className="form-label fw-semibold">What I'm focused on now (Markdown)</label>
+          <textarea id="now" className="form-control font-monospace" rows={10}
+            value={form.now_body} onChange={(e) => set("now_body", e.target.value)} />
+          <div className="form-text">Shown at /now. Use ## for headings. Leave empty to keep the built-in text.</div>
+        </div>
+        <div style={{ maxWidth: 240 }}>
+          <label htmlFor="now-updated" className="form-label">Last updated</label>
+          <input id="now-updated" type="date" className="form-control"
+            value={form.now_updated} onChange={(e) => set("now_updated", e.target.value)} />
         </div>
       </div>
 

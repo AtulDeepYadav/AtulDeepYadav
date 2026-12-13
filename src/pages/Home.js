@@ -10,6 +10,9 @@ import { PrevArrow, NextArrow } from "../components/SliderArrows";
 import { useProjects } from "../hooks/useProjects";
 import { useBlogs } from "../hooks/useBlogs";
 import { useGalleryImages } from "../hooks/useGalleryImages";
+import { useUpdates } from "../hooks/useUpdates";
+import { UpdateItem } from "./Updates";
+import Subscribe from "../components/Subscribe";
 import { identity, stats } from "../data/profile";
 
 const formatMonth = (date) =>
@@ -41,6 +44,8 @@ const Home = () => {
   const { projects } = projectsQuery;
   const { blogs } = blogsQuery;
   const { images: galleryImages } = galleryQuery;
+  const { updates } = useUpdates();
+  const latestBlogs = [...blogs].sort((a, b) => String(b.date || "").localeCompare(String(a.date || ""))).slice(0, 3);
 
   return (
     <div className="page">
@@ -109,6 +114,23 @@ const Home = () => {
           </div>
         </Reveal>
 
+        {/* ---------- latest updates ---------- */}
+        {updates.length > 0 && (
+          <Reveal as="section" className="panel">
+            <div className="panel-head">
+              <h2 className="panel-title">Latest updates</h2>
+              <Link to="/updates" className="link-arrow">
+                All updates <i className="bi bi-arrow-right" />
+              </Link>
+            </div>
+            <ul className="updates">
+              {updates.slice(0, 3).map((u) => (
+                <UpdateItem key={u.id || u.date} update={u} />
+              ))}
+            </ul>
+          </Reveal>
+        )}
+
         {/* ---------- projects ---------- */}
         <Reveal as="section" className="panel">
           <div className="panel-head">
@@ -141,7 +163,7 @@ const Home = () => {
           </div>
           <ContentState {...blogsQuery} empty={blogs.length === 0} what="blogs" emptyText="Blog posts coming soon." icon="bi-pencil" />
           <div>
-            {blogs.slice(0, 3).map((blog) => (
+            {latestBlogs.map((blog) => (
               <Link key={blog.slug} to={`/blogs/${blog.slug}`} className="blog-row">
                 <span className="small-caps">{formatMonth(blog.date)}</span>
                 <div>
@@ -154,11 +176,13 @@ const Home = () => {
           </div>
         </Reveal>
 
+        <Subscribe />
+
         {/* ---------- gallery (shown once real photos exist) ---------- */}
         {galleryImages.length > 0 && (
           <Reveal as="section" className="panel">
             <div className="panel-head">
-              <h2 className="panel-title">Gallery</h2>
+              <h2 className="panel-title">Photo diary</h2>
               <Link to="/gallery" className="link-arrow">
                 See all <i className="bi bi-arrow-right" />
               </Link>

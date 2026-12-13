@@ -6,7 +6,7 @@ import { supabase, isSupabaseConfigured } from "../lib/supabaseClient";
 // configured but the request fails, it returns no rows plus the error (rather than
 // the built-in placeholder content, which would look like real data).
 // `normalize` and `fallback` must be stable (module-level) values.
-export function usePublishedRows(table, orderField, normalize, fallback) {
+export function usePublishedRows(table, orderField, normalize, fallback, ascending = true) {
   const [state, setState] = useState(() =>
     isSupabaseConfigured
       ? { rows: [], loading: true, error: null }
@@ -21,7 +21,7 @@ export function usePublishedRows(table, orderField, normalize, fallback) {
       .from(table)
       .select("*")
       .eq("is_published", true)
-      .order(orderField, { ascending: true })
+      .order(orderField, { ascending })
       .order("created_at", { ascending: true })
       .then(({ data, error }) => {
         if (cancelled) return;
@@ -37,7 +37,7 @@ export function usePublishedRows(table, orderField, normalize, fallback) {
     return () => {
       cancelled = true;
     };
-  }, [table, orderField, normalize, fallback]);
+  }, [table, orderField, normalize, fallback, ascending]);
 
   return state;
 }

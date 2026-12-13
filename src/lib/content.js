@@ -39,6 +39,18 @@ export function normalizeBlog(row) {
     date: row.published_date,
     image: getPublicUrl("blog-images", row.cover_image_path) || PLACEHOLDER_IMAGE,
     link: row.external_link,
+    body: row.body || "",
+  };
+}
+
+export function normalizeUpdate(row) {
+  return {
+    id: row.id,
+    date: row.posted_on,
+    body: row.body,
+    link: row.link,
+    // Update images share the gallery bucket (see src/admin/resources.js).
+    image: getPublicUrl("gallery-images", row.image_path),
   };
 }
 
@@ -47,6 +59,8 @@ export function normalizeGalleryImage(row) {
     src: getPublicUrl("gallery-images", row.image_path) || PLACEHOLDER_IMAGE,
     desc: row.description,
     alt: row.alt_text || row.description || "",
+    date: row.taken_on,
+    location: row.location,
   };
 }
 
@@ -70,6 +84,7 @@ export function normalizeSettings(rows) {
     contactEmail: raw.contact_email ?? fallbackSettings.contactEmail,
     resumeUrl: raw.resume_file_path ? getPublicUrl("resume", raw.resume_file_path) : null,
     socialLinks: raw.social_links ?? fallbackSettings.socialLinks,
+    nowPage: raw.now_page?.body ? raw.now_page : fallbackSettings.nowPage,
   };
 }
 
@@ -86,6 +101,31 @@ export const fallbackProjects = projectsJson.map((p) => ({
 export const fallbackBlogs = blogsJson;
 
 export const fallbackGallery = galleryJson.map((g) => ({ ...g, alt: g.desc || "" }));
+
+// Newest first. Only milestones with a known month.
+export const fallbackUpdates = [
+  {
+    id: "miebach-2026",
+    date: "2026-06-30",
+    body: "Wrapped up my summer internship at **Miebach Consulting** in Gurugram. I built AI agents that turn raw ERP extracts into KPI-mapped supply-chain diagnostics, which cut diagnostic time by 20%.",
+    link: null,
+    image: null,
+  },
+  {
+    id: "lt-2025",
+    date: "2025-04-30",
+    body: "Signed off from **Larsen & Toubro** after almost four years on the Jal Jeevan Mission in Rajasthan, and headed to IIM Lucknow for my MBA.",
+    link: null,
+    image: null,
+  },
+  {
+    id: "ennjoy-2024",
+    date: "2024-12-01",
+    body: "Started **EnnJoy**, a platform for community micro-events and sports, to make it easier to find people to play and do things with.",
+    link: null,
+    image: null,
+  },
+];
 
 // Milestones, oldest first (the About page shows newest first).
 export const fallbackTimeline = [
@@ -107,8 +147,21 @@ export const fallbackSettings = {
     "I'm an MBA candidate at IIM Lucknow (Class of 2027) and a mechanical engineer from Aligarh Muslim University. Before the MBA I spent almost four years at Larsen & Toubro, executing ₹3,000 Cr of rural water-supply projects under the Jal Jeevan Mission that now bring tap water to more than 8 lakh people in Rajasthan.",
     "At L&T I learned that operations problems are usually information problems. Site progress reached managers a day late, approvals waited on paper, and cash got stuck between teams. So I built the tools to fix it: a real-time progress tracker, an e-Sign workflow and a review rhythm that accelerated ₹73 Cr of collections. That work earned me a fast-track promotion, two Top Performer ratings and the role of L&T Digital Ambassador.",
     "I've always built things on the side: robots that won national contests at AMU, an ed-tech platform that reached 17K+ users, and EnnJoy, a micro-events start-up that won Pitch Fest 2026 at IIM Lucknow. Most recently I interned at Miebach Consulting, using AI agents to speed up supply-chain diagnostics.",
-    "I'm looking for roles in consulting, operations and strategy, where structured thinking meets execution on the ground. Off the clock you'll find me in goal on a football pitch, at a chess board, or on a squash court.",
+    "This site is where I keep it all together: the work so far, what I write, and short updates as life moves. Off the clock you'll find me in goal on a football pitch, at a chess board, or on a squash court.",
   ],
+  nowPage: {
+    updated: "2026-12-14",
+    body: [
+      "## Studying",
+      "I'm in the final year of my MBA at **IIM Lucknow**, spending most of my time on strategy, operations and the ever-growing reading list that comes with them.",
+      "## Writing",
+      "I'm moving my writing to this site: notes on operations, supply chains, building products, and what I'm learning along the way. [Subscribe](/blogs) if you'd like new posts by email.",
+      "## Playing",
+      "Football (usually in goal), chess, and squash or badminton whenever a court is free.",
+      "---",
+      "*This is a [now page](https://nownownow.com/about): what I'm focused on at this point in my life.*",
+    ].join("\n\n"),
+  },
   contactEmail: "atuldeepyadav.ady@gmail.com",
   // No resume is hosted until one is uploaded through the admin panel.
   resumeUrl: null,

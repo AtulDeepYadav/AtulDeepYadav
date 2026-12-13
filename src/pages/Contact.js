@@ -63,8 +63,8 @@ const Contact = () => {
               Let's <em>talk</em>.
             </h1>
             <p className="lede mb-5">
-              Open to conversations about consulting, operations and strategy roles, supply-chain and digital
-              transformation projects, or start-ups. I usually reply within a day or two.
+              Always happy to talk about operations, supply chains, start-ups, something I wrote, or just to say
+              hello. I usually reply within a day or two.
             </p>
             <div>
               {channels.map((c) => {

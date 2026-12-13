@@ -64,6 +64,9 @@ export default function AdminApp() {
                 </li>
               ))}
               <li className="nav-item">
+                <NavLink className={navClass} to="/admin/subscribers">Subscribers</NavLink>
+              </li>
+              <li className="nav-item">
                 <NavLink className={navClass} to="/admin/settings">Site settings</NavLink>
               </li>
             </ul>

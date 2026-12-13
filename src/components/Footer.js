@@ -48,7 +48,9 @@ const Footer = ({ settings }) => {
               <li><Link to="/about#experience">Experience</Link></li>
               <li><Link to="/projects">Work</Link></li>
               <li><Link to="/blogs">Writing</Link></li>
-              <li><Link to="/gallery">Gallery</Link></li>
+              <li><Link to="/updates">Updates</Link></li>
+              <li><Link to="/now">Now</Link></li>
+              <li><Link to="/gallery">Photo diary</Link></li>
               {resumeUrl && (
                 <li><a href={resumeUrl} target="_blank" rel="noopener noreferrer">Résumé</a></li>
               )}

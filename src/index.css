@@ -1525,3 +1525,240 @@ a.contact-row:hover .contact-value {
     border-radius: 18px;
   }
 }
+
+/* ==========================================================================
+   Personal brand: articles, updates, Now page, newsletter, photo diary
+   ========================================================================== */
+
+.article {
+  max-width: 760px;
+}
+
+.article-title {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin-bottom: 18px;
+}
+
+.article-cover {
+  width: 100%;
+  border-radius: 18px;
+  margin: 28px 0 8px;
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+
+.markdown {
+  font-size: 1.08rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+
+.article-body {
+  margin-top: 28px;
+}
+
+.panel .article-body {
+  margin-top: 0;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown h2,
+.markdown h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin: 2em 0 0.6em;
+}
+
+.markdown h2 {
+  font-size: 1.7rem;
+}
+
+.markdown h3 {
+  font-size: 1.3rem;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol {
+  margin-bottom: 1.2em;
+}
+
+.markdown a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.markdown strong {
+  color: var(--ink);
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--accent);
+  padding: 4px 0 4px 20px;
+  margin: 1.6em 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+
+.markdown img {
+  max-width: 100%;
+  border-radius: 14px;
+  margin: 1em 0;
+}
+
+.markdown code {
+  background: var(--bg-sunk);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.9em;
+}
+
+.markdown pre {
+  background: var(--bg-sunk);
+  padding: 16px;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.markdown hr {
+  border-color: var(--line-strong);
+  margin: 2em 0;
+}
+
+.article-rule {
+  border-color: var(--line-strong);
+  margin: 48px 0 24px;
+}
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.share .small-caps {
+  margin-right: 6px;
+}
+
+/* newsletter */
+.subscribe {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 24px;
+  align-items: center;
+  background: var(--bg-elev);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(22px, 3.5vw, 36px);
+  margin-bottom: 28px;
+  box-shadow: var(--shadow);
+  background-image: radial-gradient(90% 140% at 100% 0%, var(--accent-soft), transparent 60%);
+}
+
+.subscribe-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.subscribe-form .form-control {
+  flex: 1 1 200px;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--bg);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.subscribe-done {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 768px) {
+  .subscribe {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* updates feed */
+.updates {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.update {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.update:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.update strong {
+  color: var(--ink);
+}
+
+.update time {
+  padding-top: 3px;
+}
+
+.update-img {
+  display: block;
+  margin-top: 12px;
+  max-width: min(100%, 420px);
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 600px) {
+  .update {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* photo diary */
+.diary-month {
+  margin-bottom: 40px;
+}
+
+.diary-month-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.4rem;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.gallery-open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.diary-meta {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--ink-3);
+  margin-top: 2px;
+}

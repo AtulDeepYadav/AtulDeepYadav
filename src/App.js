@@ -7,12 +7,15 @@ import Projects from "./pages/Projects";
 import Blogs from "./pages/Blogs";
 import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
+import Updates from "./pages/Updates";
+import Now from "./pages/Now";
 import NotFound from "./pages/NotFound";
 
 // Admin code is split into its own chunk so public visitors never download it.
 const AdminApp = lazy(() => import("./admin/AdminApp"));
 const ResourceRoute = lazy(() => import("./admin/ResourceManager").then((m) => ({ default: m.ResourceRoute })));
 const SiteSettings = lazy(() => import("./admin/SiteSettings"));
+const Subscribers = lazy(() => import("./admin/Subscribers"));
 
 function App() {
   return (
@@ -28,6 +31,7 @@ function App() {
         >
           <Route index element={<Navigate to="projects" replace />} />
           <Route path="settings" element={<Suspense fallback={null}><SiteSettings /></Suspense>} />
+          <Route path="subscribers" element={<Suspense fallback={null}><Subscribers /></Suspense>} />
           <Route path=":resource" element={<Suspense fallback={null}><ResourceRoute /></Suspense>} />
         </Route>
         <Route element={<Layout />}>
@@ -37,6 +41,8 @@ function App() {
           <Route path="projects/:slug" element={<Projects />} />
           <Route path="blogs" element={<Blogs />} />
           <Route path="blogs/:slug" element={<Blogs />} />
+          <Route path="updates" element={<Updates />} />
+          <Route path="now" element={<Now />} />
           <Route path="gallery" element={<Gallery />} />
           <Route path="contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />

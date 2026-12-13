@@ -45,6 +45,9 @@ create table if not exists public.blogs (
   published_date date,
   cover_image_path text,
   external_link text,
+  -- Full post in Markdown. When set, the post is read on this site; otherwise
+  -- the post links out to external_link (e.g. Medium).
+  body text,
   display_order int not null default 0,
   is_published boolean not null default true
 );
@@ -56,6 +59,8 @@ create table if not exists public.gallery_images (
   image_path text not null,
   description text,
   alt_text text,
+  taken_on date,
+  location text,
   display_order int not null default 0,
   is_published boolean not null default true
 );
@@ -72,8 +77,32 @@ create table if not exists public.timeline_events (
   is_published boolean not null default true
 );
 
+-- Short dated life/career updates (the /updates feed).
+create table if not exists public.updates (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  posted_on date not null default current_date,
+  body text not null,
+  link text,
+  image_path text,
+  display_order int not null default 0,
+  is_published boolean not null default true
+);
+
+-- Newsletter sign-ups. Visitors can only add an address; only the owner can read
+-- or delete the list.
+create table if not exists public.subscribers (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  email text not null,
+  constraint subscribers_email_format check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$' and length(email) <= 254)
+);
+create unique index if not exists subscribers_email_unique on public.subscribers (lower(email));
+
 -- Key/value settings: about_bio (jsonb array of paragraph strings), hero_tagline,
--- resume_file_path, contact_email, social_links (jsonb object)
+-- resume_file_path, contact_email, social_links (jsonb object),
+-- now_page (jsonb { body: markdown, updated: 'YYYY-MM-DD' })
 create table if not exists public.site_settings (
   key text primary key,
   value jsonb not null,
@@ -89,6 +118,8 @@ alter table public.blogs enable row level security;
 alter table public.gallery_images enable row level security;
 alter table public.timeline_events enable row level security;
 alter table public.site_settings enable row level security;
+alter table public.updates enable row level security;
+alter table public.subscribers enable row level security;
 
 -- Public read: only published rows. The owner (matched by hardcoded UID) can also
 -- read unpublished/draft rows so the admin panel can show drafts.
@@ -102,6 +133,14 @@ create policy "timeline_events_select_published_or_owner" on public.timeline_eve
   for select using (is_published = true or auth.uid() = 'REPLACE_WITH_OWNER_UUID');
 create policy "site_settings_select_all" on public.site_settings
   for select using (true);
+create policy "updates_select_published_or_owner" on public.updates
+  for select using (is_published = true or auth.uid() = 'REPLACE_WITH_OWNER_UUID');
+create policy "subscribers_insert_anyone" on public.subscribers
+  for insert with check (true);
+create policy "subscribers_select_owner" on public.subscribers
+  for select using (auth.uid() = 'REPLACE_WITH_OWNER_UUID');
+create policy "subscribers_delete_owner" on public.subscribers
+  for delete using (auth.uid() = 'REPLACE_WITH_OWNER_UUID');
 
 -- Writes: owner only (hardcoded UID, not just "any authenticated user" — defense in
 -- depth even though no public signup exists in this app).
@@ -115,6 +154,9 @@ create policy "gallery_images_write_owner" on public.gallery_images
   for all using (auth.uid() = 'REPLACE_WITH_OWNER_UUID')
   with check (auth.uid() = 'REPLACE_WITH_OWNER_UUID');
 create policy "timeline_events_write_owner" on public.timeline_events
+  for all using (auth.uid() = 'REPLACE_WITH_OWNER_UUID')
+  with check (auth.uid() = 'REPLACE_WITH_OWNER_UUID');
+create policy "updates_write_owner" on public.updates
   for all using (auth.uid() = 'REPLACE_WITH_OWNER_UUID')
   with check (auth.uid() = 'REPLACE_WITH_OWNER_UUID');
 create policy "site_settings_write_owner" on public.site_settings
@@ -164,11 +206,17 @@ create policy "owner_write_resume" on storage.objects
 
 insert into public.site_settings (key, value) values
   ('hero_tagline', '"I''m Atul Deep Yadav, an engineer turned MBA candidate at IIM Lucknow. I run complex operations, fix them with technology, and build products along the way."'),
-  ('about_bio', '["I''m an MBA candidate at IIM Lucknow (Class of 2027) and a mechanical engineer from Aligarh Muslim University. Before the MBA I spent almost four years at Larsen & Toubro, executing ₹3,000 Cr of rural water-supply projects under the Jal Jeevan Mission that now bring tap water to more than 8 lakh people in Rajasthan.","At L&T I learned that operations problems are usually information problems. Site progress reached managers a day late, approvals waited on paper, and cash got stuck between teams. So I built the tools to fix it: a real-time progress tracker, an e-Sign workflow and a review rhythm that accelerated ₹73 Cr of collections. That work earned me a fast-track promotion, two Top Performer ratings and the role of L&T Digital Ambassador.","I''ve always built things on the side: robots that won national contests at AMU, an ed-tech platform that reached 17K+ users, and EnnJoy, a micro-events start-up that won Pitch Fest 2026 at IIM Lucknow. Most recently I interned at Miebach Consulting, using AI agents to speed up supply-chain diagnostics.","I''m looking for roles in consulting, operations and strategy, where structured thinking meets execution on the ground. Off the clock you''ll find me in goal on a football pitch, at a chess board, or on a squash court."]'),
+  ('about_bio', '["I''m an MBA candidate at IIM Lucknow (Class of 2027) and a mechanical engineer from Aligarh Muslim University. Before the MBA I spent almost four years at Larsen & Toubro, executing ₹3,000 Cr of rural water-supply projects under the Jal Jeevan Mission that now bring tap water to more than 8 lakh people in Rajasthan.","At L&T I learned that operations problems are usually information problems. Site progress reached managers a day late, approvals waited on paper, and cash got stuck between teams. So I built the tools to fix it: a real-time progress tracker, an e-Sign workflow and a review rhythm that accelerated ₹73 Cr of collections. That work earned me a fast-track promotion, two Top Performer ratings and the role of L&T Digital Ambassador.","I''ve always built things on the side: robots that won national contests at AMU, an ed-tech platform that reached 17K+ users, and EnnJoy, a micro-events start-up that won Pitch Fest 2026 at IIM Lucknow. Most recently I interned at Miebach Consulting, using AI agents to speed up supply-chain diagnostics.","This site is where I keep it all together: the work so far, what I write, and short updates as life moves. Off the clock you''ll find me in goal on a football pitch, at a chess board, or on a squash court."]'),
   ('resume_file_path', 'null'),
   ('contact_email', '"atuldeepyadav.ady@gmail.com"'),
-  ('social_links', '{"linkedin":"https://www.linkedin.com/in/atuldeepyadav/","github":"https://github.com/AtulDeepYadav","medium":"https://medium.com/@atuldeepyadav","twitter":"https://twitter.com/atuldeepyadav","instagram":"https://instagram.com/atuldeepyadav","facebook":"https://facebook.com/atuldeepyadav","youtube":"https://www.youtube.com/@atuldeepyadav"}')
+  ('social_links', '{"linkedin":"https://www.linkedin.com/in/atuldeepyadav/","github":"https://github.com/AtulDeepYadav","medium":"https://medium.com/@atuldeepyadav","twitter":"https://twitter.com/atuldeepyadav","instagram":"https://instagram.com/atuldeepyadav","facebook":"https://facebook.com/atuldeepyadav","youtube":"https://www.youtube.com/@atuldeepyadav"}'),
+  ('now_page', '{"updated":"2026-12-14","body":"## Studying\n\nI''m in the final year of my MBA at **IIM Lucknow**, spending most of my time on strategy, operations and the ever-growing reading list that comes with them.\n\n## Writing\n\nI''m moving my writing to this site: notes on operations, supply chains, building products, and what I''m learning along the way. [Subscribe](/blogs) if you''d like new posts by email.\n\n## Playing\n\nFootball (usually in goal), chess, and squash or badminton whenever a court is free.\n\n---\n\n*This is a [now page](https://nownownow.com/about): what I''m focused on at this point in my life.*"}')
 on conflict (key) do nothing;
+
+insert into public.updates (posted_on, body, link, display_order) values
+  ('2026-06-30', 'Wrapped up my summer internship at **Miebach Consulting** in Gurugram. I built AI agents that turn raw ERP extracts into KPI-mapped supply-chain diagnostics, which cut diagnostic time by 20%.', null, 1),
+  ('2025-04-30', 'Signed off from **Larsen & Toubro** after almost four years on the Jal Jeevan Mission in Rajasthan, and headed to IIM Lucknow for my MBA.', null, 2),
+  ('2024-12-01', 'Started **EnnJoy**, a platform for community micro-events and sports, to make it easier to find people to play and do things with.', null, 3);
 
 insert into public.projects (slug, title, short_description, detailed_description, technologies, contribution, challenges, impact, link, display_order) values
   ('rapid-supply-chain-diagnostic-tool', 'Rapid Supply Chain Diagnostic Tool', 'AI agents that turn raw ERP extracts into KPI-mapped supply-chain diagnostics in a fraction of the usual time.', 'Every supply-chain diagnostic starts the same way: weeks spent cleaning and reconciling a client''s ERP exports before any analysis can begin. At Miebach Consulting I built a tool that uses AI agents to standardise those extracts, map fields to a common data model and compute a KPI baseline automatically.
