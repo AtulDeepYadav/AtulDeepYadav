@@ -1,5 +1,5 @@
-import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import React, { Suspense, lazy } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import Layout from "./components/Layout";
 import Home from "./pages/Home";
@@ -10,10 +10,27 @@ import Gallery from "./pages/Gallery";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
+// Admin code is split into its own chunk so public visitors never download it.
+const AdminApp = lazy(() => import("./admin/AdminApp"));
+const ResourceRoute = lazy(() => import("./admin/ResourceManager").then((m) => ({ default: m.ResourceRoute })));
+const SiteSettings = lazy(() => import("./admin/SiteSettings"));
+
 function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route
+          path="admin"
+          element={
+            <Suspense fallback={null}>
+              <AdminApp />
+            </Suspense>
+          }
+        >
+          <Route index element={<Navigate to="projects" replace />} />
+          <Route path="settings" element={<Suspense fallback={null}><SiteSettings /></Suspense>} />
+          <Route path=":resource" element={<Suspense fallback={null}><ResourceRoute /></Suspense>} />
+        </Route>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
