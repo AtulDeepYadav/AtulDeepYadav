@@ -1,21 +1,19 @@
 import React from "react";
-import { Link, useOutletContext } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-const NotFound = () => {
-  const { darkMode } = useOutletContext();
-
-  return (
-    <main
-      className={`container py-5 text-center ${darkMode ? "bg-dark text-white" : "bg-light text-dark"}`}
-      style={{ minHeight: "70vh", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}
-    >
-      <h1 className="display-3 fw-bold mb-3">404</h1>
-      <p className="fs-5 mb-4">This page doesn't exist — looks like you followed a broken link.</p>
-      <Link to="/" className={`btn btn-${darkMode ? "info" : "primary"} fw-semibold px-4`}>
-        Back to Home
+const NotFound = () => (
+  <section className="hero" style={{ minHeight: "60vh", display: "flex", alignItems: "center" }}>
+    <div className="wrap">
+      <div className="eyebrow">404</div>
+      <h1 className="display">
+        This page took a <em>wrong turn</em>.
+      </h1>
+      <p className="lede mb-4">The link may be broken, or the page may have moved.</p>
+      <Link to="/" className="btn-x btn-primary-x">
+        <i className="bi bi-arrow-left" /> Back to home
       </Link>
-    </main>
-  );
-};
+    </div>
+  </section>
+);
 
 export default NotFound;

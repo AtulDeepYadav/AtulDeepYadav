@@ -4,18 +4,33 @@
     <meta charset="utf-8" />
     <link rel="icon" href="/A_Logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#0b0d11" />
     <meta
       name="description"
-      content="Atul Deep Yadav — engineer-turned-MBA candidate at IIM Lucknow. Portfolio, projects, and blog."
+      content="Atul Deep Yadav: IIM Lucknow MBA '27, ex-Larsen & Toubro, Miebach Consulting. Operations, strategy and digital transformation."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved theme before first paint so the page doesn't flash.
+      (function () {
+        var t = "dark";
+        try { t = localStorage.getItem("ady-theme") || "dark"; } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+        document.documentElement.setAttribute("data-bs-theme", t);
+      })();
+    </script>
     <link rel="apple-touch-icon" href="/A_Logo.png" />
     <!--
       manifest.json provides metadata used when your web app is installed on a
       user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
     -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Atul Deep Yadav</title>
+    <title>Atul Deep Yadav · Operations, Strategy & Digital</title>
   </head>
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>

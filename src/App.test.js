@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders home page hero heading', () => {
+test('renders the home page hero', () => {
   render(<App />);
-  const heading = screen.getByText(/welcome to my portfolio/i);
+  const heading = screen.getByRole('heading', { level: 1 });
   expect(heading).toBeInTheDocument();
 });

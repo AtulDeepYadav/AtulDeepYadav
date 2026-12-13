@@ -87,29 +87,38 @@ export const fallbackBlogs = blogsJson;
 
 export const fallbackGallery = galleryJson.map((g) => ({ ...g, alt: g.desc || "" }));
 
+// Milestones, oldest first (the About page shows newest first).
 export const fallbackTimeline = [
-  { year: "1999", title: "Born", description: "Born in India. The journey begins!", image: null },
-  { year: "2000", title: "First Steps", description: "Started exploring the world, one step at a time.", image: null },
-  { year: "2020", title: "Sample Event With Image", description: "This is an example event with an image.", image: PLACEHOLDER_IMAGE },
+  { year: "2017", title: "B.Tech, Aligarh Muslim University", description: "Joined Mechanical Engineering and the AMU Roboclub.", image: null },
+  { year: "2018", title: "Top 25 at IIT Guwahati", description: "A smart street-light idea praised by NASA and ISRO scientists and featured in Dainik Jagran.", image: null },
+  { year: "2019", title: "AIR 3, IIT Bombay Ideathon", description: "Also became a Certified SolidWorks Professional and a research intern at IIT Indore.", image: null },
+  { year: "2020", title: "Co-founded College Canteen", description: "Started an ed-tech platform during the lockdown; captained AMU at ABU Robocon (AIR 22).", image: null },
+  { year: "2021", title: "Graduated, joined L&T", description: "Best final-year project in the department, oxygen concentrators for COVID-19 patients, then Graduate Engineer Trainee at L&T.", image: null },
+  { year: "2023", title: "Digital Ambassador of L&T", description: "Rolled out the Progress Tracker and e-Sign; rated Top Performer two years running.", image: null },
+  { year: "2024", title: "Founded EnnJoy", description: "A platform for community micro-events and sports.", image: null },
+  { year: "2025", title: "IIM Lucknow", description: "Started the MBA after almost four years at L&T, with admits from 9 IIMs, 4 IITs and MDI.", image: null },
+  { year: "2026", title: "Miebach Consulting", description: "Consulting internship in supply chain; EnnJoy won Pitch Fest 2026; football gold at Sangharsh '26.", image: null },
 ];
 
 export const fallbackSettings = {
   heroTagline:
-    "Hi, I'm Atul Deep Yadav, a passionate product-focused engineer. Explore my work, resume, and blogs below!",
+    "I'm Atul Deep Yadav, an engineer turned MBA candidate at IIM Lucknow. I run complex operations, fix them with technology, and build products along the way.",
   aboutBio: [
-    "Hi, I'm Atul Deep Yadav, an engineer-turned-MBA candidate at IIM Lucknow with 3+ years of experience at L&T, where I drove digital transformation in water infrastructure projects.",
-    "I am passionate about solving real-world problems through a blend of technology, product thinking, and user empathy. My journey has taken me from engineering to management, and I thrive at the intersection of business and technology.",
-    "I enjoy exploring robotics, AI, and building human-like bots as side projects. I believe in continuous learning and love collaborating with diverse teams to create meaningful impact.",
+    "I'm an MBA candidate at IIM Lucknow (Class of 2027) and a mechanical engineer from Aligarh Muslim University. Before the MBA I spent almost four years at Larsen & Toubro, executing ₹3,000 Cr of rural water-supply projects under the Jal Jeevan Mission that now bring tap water to more than 8 lakh people in Rajasthan.",
+    "At L&T I learned that operations problems are usually information problems. Site progress reached managers a day late, approvals waited on paper, and cash got stuck between teams. So I built the tools to fix it: a real-time progress tracker, an e-Sign workflow and a review rhythm that accelerated ₹73 Cr of collections. That work earned me a fast-track promotion, two Top Performer ratings and the role of L&T Digital Ambassador.",
+    "I've always built things on the side: robots that won national contests at AMU, an ed-tech platform that reached 17K+ users, and EnnJoy, a micro-events start-up that won Pitch Fest 2026 at IIM Lucknow. Most recently I interned at Miebach Consulting, using AI agents to speed up supply-chain diagnostics.",
+    "I'm looking for roles in consulting, operations and strategy, where structured thinking meets execution on the ground. Off the clock you'll find me in goal on a football pitch, at a chess board, or on a squash court.",
   ],
-  contactEmail: "atuldeepyadav@gmail.com",
+  contactEmail: "atuldeepyadav.ady@gmail.com",
   // No resume is hosted until one is uploaded through the admin panel.
   resumeUrl: null,
   socialLinks: {
-    github: "https://github.com/AtulDeepYadav",
     linkedin: "https://www.linkedin.com/in/atuldeepyadav/",
+    github: "https://github.com/AtulDeepYadav",
+    medium: "https://medium.com/@atuldeepyadav",
     twitter: "https://twitter.com/atuldeepyadav",
-    facebook: "https://facebook.com/atuldeepyadav",
     instagram: "https://instagram.com/atuldeepyadav",
+    facebook: "https://facebook.com/atuldeepyadav",
     youtube: "https://www.youtube.com/@atuldeepyadav",
   },
 };

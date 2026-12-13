@@ -2,7 +2,7 @@
   {
     "slug": "why-every-pm-should-understand-engineering",
     "title": "Why Every Product Manager Should Understand Engineering",
-    "summary": "A deep dive into why technical literacy is crucial for product managers.",
+    "summary": "Why technical literacy makes product managers better partners, better prioritisers and better at saying no.",
     "category": "Product Management",
     "date": "2024-05-10",
     "image": "/placeholder.svg",
@@ -11,28 +11,10 @@
   {
     "slug": "lessons-from-leading-digital-transformation",
     "title": "Lessons from Leading Digital Transformation in Infra Projects",
-    "summary": "Key takeaways from implementing digital solutions in large infrastructure projects.",
+    "summary": "What I learned rolling out digital tools on remote water-infrastructure sites: adoption beats features.",
     "category": "Digital Transformation",
     "date": "2023-11-22",
     "image": "/placeholder.svg",
     "link": "https://medium.com/@atuldeepyadav/lessons-from-leading-digital-implementation-in-infra-56ff3ab44bc6"
-  },
-  {
-    "slug": "getting-started-with-ai-chatbots",
-    "title": "Getting Started with AI Chatbots",
-    "summary": "A beginner's guide to building and deploying AI chatbots.",
-    "category": "AI",
-    "date": "2024-01-15",
-    "image": "/placeholder.svg",
-    "link": "https://yourblog.com/ai-chatbots"
-  },
-  {
-    "slug": "robotics-for-everyone",
-    "title": "Robotics for Everyone",
-    "summary": "How robotics is becoming accessible and what you can build today.",
-    "category": "Robotics",
-    "date": "2022-09-05",
-    "image": "/placeholder.svg",
-    "link": "https://yourblog.com/robotics-for-everyone"
   }
 ]

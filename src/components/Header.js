@@ -1,67 +1,83 @@
-import React from "react";
-import { NavLink } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useEffect, useRef } from "react";
+import { NavLink, useLocation } from "react-router-dom";
+import { identity } from "../data/profile";
 
-const navLinkClass = ({ isActive }) => `nav-link${isActive ? " active fw-semibold" : ""}`;
+const LINKS = [
+  { to: "/about", label: "About" },
+  { to: "/projects", label: "Work" },
+  { to: "/blogs", label: "Writing" },
+  { to: "/contact", label: "Contact" },
+];
 
-const Header = ({ darkMode, setDarkMode, resumeUrl }) => {
-  const handleToggle = () => setDarkMode((prev) => !prev);
+const navLinkClass = ({ isActive }) => `nav-link${isActive ? " active" : ""}`;
+
+const Header = ({ theme, onToggleTheme, resumeUrl }) => {
+  const collapseRef = useRef(null);
+  const { pathname } = useLocation();
+
+  // Close the mobile menu after navigating. Bootstrap's collapse reads its
+  // open state from the "show" class, so clearing it is enough.
+  useEffect(() => {
+    const el = collapseRef.current;
+    if (!el || !el.classList.contains("show")) return;
+    el.classList.remove("show");
+    document.querySelector('[data-bs-target="#siteNav"]')?.setAttribute("aria-expanded", "false");
+  }, [pathname]);
+
+  const dark = theme === "dark";
 
   return (
-    <nav className={`navbar navbar-expand-lg ${darkMode ? "navbar-dark bg-dark" : "navbar-light bg-light"} shadow-sm`}>
-      <div className="container">
-        <NavLink className="navbar-brand fw-bold" to="/" end>
-          <img
-            src="/ADY_Logo.png"
-            alt="Logo"
-            style={{ height: 40, width: 100, borderRadius: "10%", objectFit: "cover" }}
-          />
-        </NavLink>
-        <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarNav"
-          aria-controls="navbarNav"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
-        <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto">
-            <li className="nav-item">
-              <NavLink className={navLinkClass} to="/about">About</NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink className={navLinkClass} to="/projects">Projects</NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink className={navLinkClass} to="/blogs">Blogs</NavLink>
-            </li>
-            <li className="nav-item">
-              <NavLink className={navLinkClass} to="/contact">Contact Me</NavLink>
-            </li>
-            {resumeUrl && (
-              <li className="nav-item">
-                <a className="nav-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">
-                  Resume
-                </a>
-              </li>
-            )}
-            <li className="nav-item">
-              <NavLink className={navLinkClass} to="/gallery">Gallery</NavLink>
-            </li>
-          </ul>
-          <button
-            className={`btn btn-sm ms-3 ${darkMode ? "btn-light" : "btn-dark"}`}
-            onClick={handleToggle}
-          >
-            {darkMode ? "Light Mode" : "Dark Mode"}
-          </button>
+    <header className="nav-shell">
+      <nav className="navbar navbar-expand-lg">
+        <div className="wrap d-flex flex-wrap align-items-center justify-content-between">
+          <NavLink className="brand" to="/" end aria-label={`${identity.name}, home`}>
+            <span className="monogram">{identity.initials}</span>
+            <span className="brand-name d-none d-sm-inline">{identity.name}</span>
+          </NavLink>
+
+          <div className="d-flex align-items-center gap-2 d-lg-none">
+            <button type="button" className="icon-btn" onClick={onToggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}>
+              <i className={`bi ${dark ? "bi-sun" : "bi-moon-stars"}`} />
+            </button>
+            <button
+              className="navbar-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#siteNav"
+              aria-controls="siteNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation"
+            >
+              <i className="bi bi-list fs-5" />
+            </button>
+          </div>
+
+          <div className="collapse navbar-collapse flex-grow-0" id="siteNav" ref={collapseRef}>
+            <ul className="navbar-nav align-items-lg-center">
+              {LINKS.map((l) => (
+                <li className="nav-item" key={l.to}>
+                  <NavLink className={navLinkClass} to={l.to}>
+                    {l.label}
+                  </NavLink>
+                </li>
+              ))}
+              {resumeUrl && (
+                <li className="nav-item">
+                  <a className="nav-link" href={resumeUrl} target="_blank" rel="noopener noreferrer">
+                    Résumé <i className="bi bi-arrow-up-right small" />
+                  </a>
+                </li>
+              )}
+            </ul>
+            <div className="nav-actions d-none d-lg-flex align-items-center ms-3">
+              <button type="button" className="icon-btn" onClick={onToggleTheme} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
+                <i className={`bi ${dark ? "bi-sun" : "bi-moon-stars"}`} />
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </header>
   );
 };
 

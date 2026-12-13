@@ -1,50 +1,119 @@
 [
   {
-    "slug": "ai-chatbot",
-    "title": "AI Chatbot",
-    "shortDescription": "A conversational AI chatbot for customer support.",
-    "detailedDescription": "This project is an AI-powered chatbot that helps users with FAQs and customer support, built using Python, TensorFlow, and React. It integrates with various platforms and provides real-time responses.",
+    "slug": "rapid-supply-chain-diagnostic-tool",
+    "title": "Rapid Supply Chain Diagnostic Tool",
+    "shortDescription": "AI agents that turn raw ERP extracts into KPI-mapped supply-chain diagnostics in a fraction of the usual time.",
+    "detailedDescription": "Every supply-chain diagnostic starts the same way: weeks spent cleaning and reconciling a client's ERP exports before any analysis can begin. At Miebach Consulting I built a tool that uses AI agents to standardise those extracts, map fields to a common data model and compute a KPI baseline automatically.\n\nThe output feeds reusable Power BI templates covering inventory, OTIF and transportation, so consultants start an engagement with a working dashboard instead of a blank workbook.",
     "image": "/placeholder.svg",
-    "images": [
-      "/placeholder.svg",
-      "/placeholder.svg"
-    ],
-    "technologies": "Python, TensorFlow, React, Node.js",
-    "contribution": "Designed the conversation flow, implemented backend APIs, and integrated the chatbot with the frontend.",
-    "challenges": "Handling ambiguous user queries and ensuring real-time performance.",
-    "impact": "Reduced customer support response time by 60% and improved user satisfaction.",
-    "link": "https://github.com/yourusername/ai-chatbot"
+    "images": ["/placeholder.svg"],
+    "technologies": "AI agents, Power BI, ERP data, KPI frameworks",
+    "contribution": "Designed the data-standardisation flow and agent prompts, built the KPI mapping layer and the Power BI templates (80+ KPIs).",
+    "challenges": "Every client's ERP names and structures the same data differently; the agents had to be robust to that variety while staying auditable.",
+    "impact": "Cut diagnostic time by 20% and delivered KPI-mapped dashboards for 7 major clients.",
+    "link": ""
   },
   {
-    "slug": "task-manager-app",
-    "title": "Task Manager App",
-    "shortDescription": "A productivity app to manage daily tasks and deadlines.",
-    "detailedDescription": "A full-stack web application for managing tasks, deadlines, and reminders. Built with Node.js, Express, MongoDB, and React. Features include calendar integration and notifications.",
+    "slug": "progress-tracker-webapp",
+    "title": "Progress Tracker Web App · L&T",
+    "shortDescription": "Real-time site progress tracking that replaced 24-hour-delayed manual reports across Jal Jeevan Mission projects.",
+    "detailedDescription": "Site progress on L&T's rural water-supply projects was reported through manual daily progress reports (DPRs) that reached managers a day late, so decisions were always made on stale data.\n\nI built an end-to-end web app where site engineers log progress and material movement as it happens. Managers, planning and stores get automatic updates, and the data feeds weekly and monthly reviews. Alongside it I launched an e-Sign workflow so approvals no longer waited for paper to travel between sites.",
     "image": "/placeholder.svg",
-    "images": [
-      "/placeholder.svg",
-      "/placeholder.svg"
-    ],
-    "technologies": "Node.js, Express, MongoDB, React",
-    "contribution": "Developed the backend REST API, implemented authentication, and created the calendar view.",
-    "challenges": "Synchronizing tasks across devices and handling offline mode.",
-    "impact": "Helped 1000+ users organize their work and meet deadlines efficiently.",
-    "link": "https://github.com/yourusername/task-manager"
+    "images": ["/placeholder.svg"],
+    "technologies": "Web app, automated e-mail alerts, Excel analytics, e-Sign workflow",
+    "contribution": "Identified the problem, built the tool end to end, and trained 40 colleagues across 10 projects to adopt it (50+ hours of sessions).",
+    "challenges": "Adoption on remote sites with patchy connectivity and teams used to paper; the tool had to be simpler than the process it replaced.",
+    "impact": "+40% operations efficiency and +20% site progress; e-Sign cut approval time by 50% and paper use by 60%. Recognised by the EVP & Head, WET IC.",
+    "link": ""
   },
   {
-    "slug": "portfolio-website",
-    "title": "Portfolio Website",
-    "shortDescription": "A personal portfolio website to showcase my work.",
-    "detailedDescription": "A responsive portfolio website built with React and Bootstrap to display my projects, resume, and contact information. Includes a blog section and dynamic project gallery.",
+    "slug": "ai-case-prep-platform",
+    "title": "AI Case-Prep Platform",
+    "shortDescription": "A peer-matching and practice platform for consulting case interviews, built for 500+ MBA students.",
+    "detailedDescription": "Finding a good case partner at the right time is one of the biggest frictions in placement prep. I built a platform that matches peers by level and availability, books sessions in real time and supports AI-assisted practice.\n\nThe backend is a 22-table PostgreSQL schema protected by 45+ row-level security policies, with real-time booking over WebSockets.",
     "image": "/placeholder.svg",
-    "images": [
-      "/placeholder.svg",
-      "/placeholder.svg"
-    ],
-    "technologies": "React, Bootstrap, Netlify",
-    "contribution": "Designed the UI/UX, implemented responsive layouts, and set up continuous deployment.",
-    "challenges": "Optimizing for mobile devices and SEO.",
-    "impact": "Increased professional visibility and received positive feedback from recruiters.",
-    "link": "https://github.com/yourusername/portfolio"
+    "images": ["/placeholder.svg"],
+    "technologies": "React, PostgreSQL, WebSockets, AI",
+    "contribution": "Product design, the peer-match algorithm, data model and security policies, and the React frontend.",
+    "challenges": "Fair matching across uneven skill levels, and keeping peer data private with fine-grained access rules.",
+    "impact": "Built for 500+ users; cut booking friction by 60%.",
+    "link": ""
+  },
+  {
+    "slug": "hul-gsk-deal-analysis",
+    "title": "HUL–GSK Consumer Healthcare Deal Analysis",
+    "shortDescription": "M&A analysis of the ₹31.7K Cr merger: value creation, EPS impact and market reaction against 20 comparable deals.",
+    "detailedDescription": "An academic deep-dive into Hindustan Unilever's ₹31.7K Cr acquisition of GSK Consumer Healthcare's India business. We modelled synergies and the share-swap structure, estimated EPS accretion, and ran an event study of cumulative abnormal returns benchmarked against 20 comparable deals.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "Financial modelling, event study (CAR), Excel",
+    "contribution": "Deal structuring analysis, EPS model and the CAR benchmark.",
+    "challenges": "Separating deal-specific market reaction from broader market movement in the event window.",
+    "impact": "Estimated 9% EPS accretion and placed the market response against 20 peer transactions.",
+    "link": ""
+  },
+  {
+    "slug": "ennjoy",
+    "title": "EnnJoy — Micro-Events Platform",
+    "shortDescription": "My start-up: an aggregator that helps people find and host small events, matched by psychographic profile.",
+    "detailedDescription": "Micro-events, from a Sunday cricket match to a rooftop chess night, are organised over scattered WhatsApp groups and spreadsheets. EnnJoy gives hosts simple tools to run them and uses psychographic mapping to connect people with experiences they'll enjoy.\n\nWe tested demand offline first, running a cricket tournament for 150+ players funded by sponsors.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "React, Bootstrap, community-led growth",
+    "contribution": "Founder: product, technology, partnerships and the pitch.",
+    "challenges": "Building liquidity on both sides of a marketplace with almost no budget.",
+    "impact": "Won Pitch Fest 2026 at IIML EIC × Moonpreneur; ₹50K raised for the first tournament; 30K+ views on launch reels.",
+    "link": "https://ennjoy.in"
+  },
+  {
+    "slug": "college-canteen",
+    "title": "College Canteen — Ed-Tech Platform",
+    "shortDescription": "A student–alumni platform for Q&A, opportunities, notes and success stories that grew to 17K+ users.",
+    "detailedDescription": "Started during the 2020 lockdown, College Canteen helps students learn from alumni: a Q&A forum, an opportunities corner, semester and competitive-exam notes, and blogs in which alumni explain how they landed their roles.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "Web platform, Google Analytics, community management",
+    "contribution": "Co-founder ('Initiator'): led a team of 13 across frontend, social media and alumni relations.",
+    "challenges": "Keeping a volunteer team motivated and the content fresh after the founding batch graduated.",
+    "impact": "17K+ users, 333K+ events and 155K page views across 20+ countries; 100+ students helped into jobs and internships.",
+    "link": "https://collegecanteen.in"
+  },
+  {
+    "slug": "oxygen-concentrator",
+    "title": "Portable Oxygen Concentrator",
+    "shortDescription": "Controller design and lean assembly for an ISO 13485-certified oxygen concentrator during COVID-19.",
+    "detailedDescription": "During the second COVID-19 wave, Precision Advanced Systems designed and manufactured an indigenous 6 LPM oxygen concentrator. I modelled and programmed its Arduino-based controller and helped speed up assembly with Just-in-Time methods.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "Arduino, embedded C, JIT, Kaizen, TQM",
+    "contribution": "Controller modelling and programming; shop-floor Kaizen and TQM.",
+    "challenges": "Shipping a certified medical device fast, with components in short supply.",
+    "impact": "Served 150+ COVID-19 patients; ISO 13485:2016 certified; machine breakdowns down 60%, product variation down 30%.",
+    "link": ""
+  },
+  {
+    "slug": "all-terrain-solar-robot",
+    "title": "All-Terrain Robot with Origami Solar Panels",
+    "shortDescription": "Best final-year project in the department: a rover whose solar array folds like origami.",
+    "detailedDescription": "A B.Tech capstone at AMU: an all-terrain robot carrying a solar array that folds origami-style to stow compactly and deploys for charging in the field.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "SolidWorks, mechanism design, stepper control, Arduino",
+    "contribution": "Built in a team of 3 under the Machine Design section.",
+    "challenges": "Packing a large panel area into a small, robust folding mechanism.",
+    "impact": "Best Final Year Project among 45 in the department; ₹1 lakh funding; A+ grade.",
+    "link": ""
+  },
+  {
+    "slug": "affordable-dishwasher",
+    "title": "₹4,500 Mini Dishwasher",
+    "shortDescription": "Design lead for a compact hot-water dishwasher, 88% cheaper than standard models.",
+    "detailedDescription": "At Innovate Solutions Enterprises I led the design of Uten-Matic, a compact dishwasher for metro-city households that cleans with water at up to 70°C.",
+    "image": "/placeholder.svg",
+    "images": ["/placeholder.svg"],
+    "technologies": "CAD (200+ parts), CFD, prototyping and testing",
+    "contribution": "Design lead: concept, CAD, CFD and 100+ hours of testing.",
+    "challenges": "Hitting a ₹4,500 price point without compromising hot-water safety.",
+    "impact": "A ₹4,500 product, 88% cheaper than standard dishwashers.",
+    "link": "https://innovates.co.in"
   }
 ]

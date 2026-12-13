@@ -1,54 +1,73 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { identity } from "../data/profile";
 
-// Order and look of the social icons; links come from site settings, and a
+// Order and icon of each social network; links come from site settings, and a
 // network with no link set is hidden.
-const SOCIALS = [
-  { key: "github", icon: "bi-github", title: "GitHub", light: "text-dark" },
-  { key: "linkedin", icon: "bi-linkedin", title: "LinkedIn", light: "text-primary" },
-  { key: "twitter", icon: "bi-twitter-x", title: "X (Twitter)", light: "text-primary" },
-  { key: "facebook", icon: "bi-facebook", title: "Facebook", light: "text-primary" },
-  { key: "instagram", icon: "bi-instagram", title: "Instagram", light: "text-danger" },
-  { key: "youtube", icon: "bi-youtube", title: "YouTube", light: "text-danger" },
+export const SOCIALS = [
+  { key: "linkedin", icon: "bi-linkedin", title: "LinkedIn" },
+  { key: "github", icon: "bi-github", title: "GitHub" },
+  { key: "medium", icon: "bi-medium", title: "Medium" },
+  { key: "twitter", icon: "bi-twitter-x", title: "X (Twitter)" },
+  { key: "instagram", icon: "bi-instagram", title: "Instagram" },
+  { key: "facebook", icon: "bi-facebook", title: "Facebook" },
+  { key: "youtube", icon: "bi-youtube", title: "YouTube" },
 ];
 
-const Footer = ({ darkMode, settings }) => {
-  const { contactEmail, socialLinks = {} } = settings;
+export const SocialLinks = ({ links = {} }) => (
+  <div className="socials">
+    {SOCIALS.filter((s) => links[s.key]).map((s) => (
+      <a key={s.key} href={links[s.key]} target="_blank" rel="noopener noreferrer" title={s.title} aria-label={s.title}>
+        <i className={`bi ${s.icon}`} />
+      </a>
+    ))}
+  </div>
+);
+
+const Footer = ({ settings }) => {
+  const { contactEmail, socialLinks = {}, resumeUrl } = settings;
 
   return (
-    <footer className={`py-3 mt-auto ${darkMode ? "bg-dark text-white" : "bg-light text-dark"}`}>
-      <div className="container text-center">
-        <div>
-          &copy; {new Date().getFullYear()} <span className="fw-bold">Atul Deep Yadav</span>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="row g-5">
+          <div className="col-lg-5">
+            <Link to="/" className="brand mb-3">
+              <span className="monogram">{identity.initials}</span>
+              <span className="brand-name">{identity.name}</span>
+            </Link>
+            <p className="muted mt-3 mb-4" style={{ maxWidth: 380 }}>
+              Engineer turned MBA candidate at IIM Lucknow. Operations, strategy and the digital tools that connect them.
+            </p>
+            <SocialLinks links={socialLinks} />
+          </div>
+          <div className="col-6 col-lg-3">
+            <h6>Explore</h6>
+            <ul className="footer-links">
+              <li><Link to="/about">About</Link></li>
+              <li><Link to="/about#experience">Experience</Link></li>
+              <li><Link to="/projects">Work</Link></li>
+              <li><Link to="/blogs">Writing</Link></li>
+              <li><Link to="/gallery">Gallery</Link></li>
+              {resumeUrl && (
+                <li><a href={resumeUrl} target="_blank" rel="noopener noreferrer">Résumé</a></li>
+              )}
+            </ul>
+          </div>
+          <div className="col-6 col-lg-4">
+            <h6>Get in touch</h6>
+            <ul className="footer-links">
+              {contactEmail && (
+                <li><a href={`mailto:${contactEmail}`}>{contactEmail}</a></li>
+              )}
+              <li><a href={identity.phoneHref}>{identity.phone}</a></li>
+              <li className="muted">{identity.location}</li>
+            </ul>
+          </div>
         </div>
-        <div className="my-2 d-flex justify-content-center gap-3 flex-wrap">
-          {contactEmail && (
-            <a
-              href={`mailto:${contactEmail}`}
-              className={`fs-4 ${darkMode ? "text-info" : "text-primary"}`}
-              title="Email"
-            >
-              <i className="bi bi-envelope-fill"></i>
-            </a>
-          )}
-          {SOCIALS.filter((s) => socialLinks[s.key]).map((s) => (
-            <a
-              key={s.key}
-              href={socialLinks[s.key]}
-              className={`fs-4 ${darkMode ? "text-info" : s.light}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={s.title}
-            >
-              <i className={`bi ${s.icon}`}></i>
-            </a>
-          ))}
-        </div>
-        <div style={{ fontSize: "0.95rem" }} className="mt-1">
-          <span className="me-1">⚙️</span>
-          <span>
-            Just a guy blending tech, thoughts, and tenacity
-          </span>
-          <span className="ms-1" role="img" aria-label="heart">💡</span>
+        <div className="footer-base">
+          <span>&copy; {new Date().getFullYear()} {identity.name}</span>
+          <span>Built with React · Designed &amp; coded by me</span>
         </div>
       </div>
     </footer>
